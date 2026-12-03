@@ -25,6 +25,9 @@ export default function ManualBookingForm({ tours, defaultDate, onCreated, onCan
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [departureTime, setDepartureTime] = useState("");
+  const [arrivalMethod, setArrivalMethod] = useState("");
+  const [arrivalDetails, setArrivalDetails] = useState("");
   const [notes, setNotes] = useState("");
   const [paymentStatus, setPaymentStatus] = useState<"UNPAID" | "PAID_MANUAL">("PAID_MANUAL");
   const [error, setError] = useState<string | null>(null);
@@ -53,6 +56,9 @@ export default function ManualBookingForm({ tours, defaultDate, onCreated, onCan
           email,
           phone,
           notes: notes || undefined,
+          departureTime: departureTime || undefined,
+          arrivalMethod: arrivalMethod || undefined,
+          arrivalDetails: arrivalDetails || undefined,
           paymentStatus,
         }),
       });
@@ -143,6 +149,46 @@ export default function ManualBookingForm({ tours, defaultDate, onCreated, onCan
           />
         </label>
       </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <label className="flex flex-col gap-1 text-xs font-semibold text-white">
+          Departure time (optional)
+          <input
+            type="text"
+            placeholder="e.g. 10:00 AM"
+            value={departureTime}
+            onChange={(e) => setDepartureTime(e.target.value)}
+            className="rounded-lg border border-border-strong bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-white">
+          Arriving by
+          <select
+            value={arrivalMethod}
+            onChange={(e) => setArrivalMethod(e.target.value)}
+            className="rounded-lg border border-border-strong bg-white/5 px-3 py-2 text-sm text-white"
+          >
+            <option value="">Not specified</option>
+            <option value="FERRY">Ferry</option>
+            <option value="CRUISE">Cruise ship</option>
+            <option value="HOTEL">Staying in Cozumel</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+      </div>
+
+      {arrivalMethod && (
+        <label className="flex flex-col gap-1 text-xs font-semibold text-white">
+          Arrival details (optional)
+          <input
+            type="text"
+            placeholder="Ship name, hotel, ferry terminal…"
+            value={arrivalDetails}
+            onChange={(e) => setArrivalDetails(e.target.value)}
+            className="rounded-lg border border-border-strong bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/30"
+          />
+        </label>
+      )}
 
       <label className="flex flex-col gap-1 text-xs font-semibold text-white">
         Notes (optional)

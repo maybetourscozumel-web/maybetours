@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
 
   const bookings = await prisma.booking.findMany({
     where,
-    include: { tour: { select: { name: true, slug: true, departureTime: true, meetingPoint: true } } },
+    include: { tour: { select: { name: true, slug: true, departureTimes: true, meetingPoint: true } } },
     orderBy: { date: "asc" },
   });
 
@@ -49,7 +49,19 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-  const { tourId, date, partySize, name, email, phone, notes, paymentStatus } = parsed.data;
+  const {
+    tourId,
+    date,
+    partySize,
+    name,
+    email,
+    phone,
+    notes,
+    paymentStatus,
+    departureTime,
+    arrivalMethod,
+    arrivalDetails,
+  } = parsed.data;
 
   const tour = await prisma.tour.findUnique({ where: { id: tourId } });
   if (!tour) {
@@ -86,6 +98,9 @@ export async function POST(request: NextRequest) {
       paymentStatus,
       source: "MANUAL",
       notes,
+      departureTime: departureTime || null,
+      arrivalMethod: arrivalMethod || null,
+      arrivalDetails: arrivalDetails || null,
       customerId: customer.id,
     },
   });
@@ -99,6 +114,7 @@ export async function POST(request: NextRequest) {
       partySize,
       totalPriceMXN,
       bookingId: booking.id,
+      departureTime,
     }),
     sendAdminBookingAlert({
       tourName: tour.name,
@@ -109,6 +125,9 @@ export async function POST(request: NextRequest) {
       phone,
       totalPriceMXN,
       source: "MANUAL",
+      departureTime,
+      arrivalMethod,
+      arrivalDetails,
     }),
   ]);
 

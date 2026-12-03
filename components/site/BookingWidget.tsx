@@ -15,6 +15,21 @@ type Props = {
   priceType: "PER_PERSON" | "FLAT_PER_BOAT";
   maxGroupSize: number;
   stripeEnabled: boolean;
+  departureTimeSlots: string[];
+};
+
+const ARRIVAL_OPTIONS: { value: string; label: string }[] = [
+  { value: "FERRY", label: "Ferry (Playa del Carmen / Cancún)" },
+  { value: "CRUISE", label: "Cruise ship" },
+  { value: "HOTEL", label: "Staying in Cozumel" },
+  { value: "OTHER", label: "Other" },
+];
+
+const ARRIVAL_DETAILS_PLACEHOLDER: Record<string, string> = {
+  FERRY: "Which terminal/ferry? (optional)",
+  CRUISE: "Ship name & dock time (optional)",
+  HOTEL: "Hotel name (optional)",
+  OTHER: "Anything that helps us plan (optional)",
 };
 
 export default function BookingWidget({
@@ -23,12 +38,16 @@ export default function BookingWidget({
   priceType,
   maxGroupSize,
   stripeEnabled,
+  departureTimeSlots,
 }: Props) {
   const router = useRouter();
   const [date, setDate] = useState("");
   const [remaining, setRemaining] = useState<number | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [partySize, setPartySize] = useState(2);
+  const [departureTime, setDepartureTime] = useState("");
+  const [arrivalMethod, setArrivalMethod] = useState("");
+  const [arrivalDetails, setArrivalDetails] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -60,6 +79,10 @@ export default function BookingWidget({
       setError("Not enough spots left on this date for your party size.");
       return;
     }
+    if (departureTimeSlots.length > 0 && !departureTime) {
+      setError("Please choose a departure time.");
+      return;
+    }
     if (!name || !email || !phone) {
       setError("Please fill in your name, email and phone.");
       return;
@@ -70,7 +93,17 @@ export default function BookingWidget({
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tourId, date, partySize, name, email, phone }),
+        body: JSON.stringify({
+          tourId,
+          date,
+          partySize,
+          name,
+          email,
+          phone,
+          departureTime: departureTime || undefined,
+          arrivalMethod: arrivalMethod || undefined,
+          arrivalDetails: arrivalDetails || undefined,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -183,6 +216,60 @@ export default function BookingWidget({
               : `${remaining} spots left on this date`}
         </p>
       )}
+
+      {departureTimeSlots.length > 0 && (
+        <div>
+          <label className="mb-1 block text-sm font-semibold text-white">Departure time</label>
+          <div className="flex flex-wrap gap-2">
+            {departureTimeSlots.map((slot) => (
+              <button
+                key={slot}
+                type="button"
+                onClick={() => setDepartureTime(slot)}
+                className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                  departureTime === slot
+                    ? "border-brand-ocean bg-brand-ocean/15 text-white"
+                    : "border-border-strong text-white/70 hover:bg-white/5"
+                }`}
+              >
+                {slot}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="h-px bg-white/10" />
+
+      <div>
+        <label className="mb-1 block text-sm font-semibold text-white">
+          How are you arriving? <span className="font-normal text-white/40">(optional)</span>
+        </label>
+        <select
+          value={arrivalMethod}
+          onChange={(e) => setArrivalMethod(e.target.value)}
+          className="border-border-strong focus:border-brand-ocean w-full rounded-lg border bg-white/5 px-3 py-2.5 text-base text-white outline-none"
+        >
+          <option value="">Prefer not to say</option>
+          {ARRIVAL_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+        {arrivalMethod && (
+          <input
+            type="text"
+            value={arrivalDetails}
+            onChange={(e) => setArrivalDetails(e.target.value)}
+            placeholder={ARRIVAL_DETAILS_PLACEHOLDER[arrivalMethod]}
+            className="border-border-strong focus:border-brand-ocean mt-2 w-full rounded-lg border bg-white/5 px-3 py-2 text-base text-white outline-none placeholder:text-white/30"
+          />
+        )}
+        <p className="mt-1 text-xs text-white/40">
+          Helps us plan pickup logistics and timing — never shared beyond our crew.
+        </p>
+      </div>
 
       <div className="h-px bg-white/10" />
 

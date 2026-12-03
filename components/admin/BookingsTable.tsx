@@ -52,12 +52,15 @@ export default function BookingsTable() {
   function exportCsv() {
     const headers = [
       "Date",
+      "Departure Time",
       "Tour",
       "Customer",
       "Email",
       "Phone",
       "Party Size",
       "Total MXN",
+      "Arriving By",
+      "Arrival Details",
       "Source",
       "Status",
     ];
@@ -68,12 +71,15 @@ export default function BookingsTable() {
     const rows = bookings.map((b) =>
       [
         formatDate(b.date),
+        b.departureTime ?? "",
         b.tour.name,
         b.customerName,
         b.email,
         b.phone,
         b.partySize,
         b.totalPriceMXN,
+        b.arrivalMethod ?? "",
+        b.arrivalDetails ?? "",
         b.source,
         b.status,
       ]

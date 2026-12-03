@@ -220,6 +220,7 @@ export default async function TourDetailPage({ params }: Props) {
             priceType={parsed.priceType as "PER_PERSON" | "FLAT_PER_BOAT"}
             maxGroupSize={parsed.maxGroupSize}
             stripeEnabled={stripeEnabled}
+            departureTimeSlots={parsed.departureTimeSlots}
           />
         </div>
       </div>

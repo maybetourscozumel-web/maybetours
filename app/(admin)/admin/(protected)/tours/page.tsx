@@ -10,7 +10,7 @@ type Tour = {
   dailyCapacity: number;
   maxGroupSize: number;
   active: boolean;
-  departureTime: string | null;
+  departureTimes: string;
 };
 
 export default function AdminToursPage() {
@@ -53,7 +53,7 @@ export default function AdminToursPage() {
               <th className="px-4 py-3">Price (MXN)</th>
               <th className="px-4 py-3">Daily Capacity</th>
               <th className="px-4 py-3">Max Party</th>
-              <th className="px-4 py-3">Departure Time</th>
+              <th className="px-4 py-3">Departure Times</th>
               <th className="px-4 py-3">Active</th>
             </tr>
           </thead>
@@ -109,13 +109,13 @@ export default function AdminToursPage() {
                   <td className="px-4 py-3">
                     <input
                       type="text"
-                      placeholder="e.g. 9:00 AM"
-                      defaultValue={t.departureTime ?? ""}
+                      placeholder="e.g. 10:00 AM, 12:00 PM"
+                      defaultValue={t.departureTimes}
                       onBlur={(e) => {
-                        const v = e.target.value.trim() || null;
-                        if (v !== t.departureTime) saveTour(t.id, { departureTime: v });
+                        const v = e.target.value.trim();
+                        if (v !== t.departureTimes) saveTour(t.id, { departureTimes: v });
                       }}
-                      className="border-border-strong w-28 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
+                      className="border-border-strong w-56 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
                     />
                   </td>
                   <td className="px-4 py-3">
@@ -140,7 +140,9 @@ export default function AdminToursPage() {
       {!loading && (
         <p className="mt-3 text-xs text-white/40">
           Changes save automatically when you click out of a field. Hidden tours are removed from
-          the site entirely, including their booking page.
+          the site entirely, including their booking page. Separate multiple departure times with
+          commas (e.g. &quot;10:00 AM, 12:00 PM, 2:00 PM&quot;) — leave empty for private/flexible
+          tours with no fixed slots.
         </p>
       )}
     </div>

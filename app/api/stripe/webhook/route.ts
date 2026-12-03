@@ -46,6 +46,7 @@ export async function POST(request: NextRequest) {
         partySize: booking.partySize,
         totalPriceMXN: booking.totalPriceMXN,
         bookingId: booking.id,
+        departureTime: booking.departureTime ?? undefined,
       }),
       sendAdminBookingAlert({
         tourName: booking.tour.name,
@@ -56,6 +57,9 @@ export async function POST(request: NextRequest) {
         phone: booking.phone,
         totalPriceMXN: booking.totalPriceMXN,
         source: "ONLINE",
+        departureTime: booking.departureTime ?? undefined,
+        arrivalMethod: booking.arrivalMethod ?? undefined,
+        arrivalDetails: booking.arrivalDetails ?? undefined,
       }),
     ]);
   }

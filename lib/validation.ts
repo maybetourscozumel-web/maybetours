@@ -8,6 +8,9 @@ export const createBookingSchema = z.object({
   email: z.string().email(),
   phone: z.string().min(5).max(40),
   notes: z.string().max(1000).optional(),
+  departureTime: z.string().max(40).optional(),
+  arrivalMethod: z.enum(["FERRY", "CRUISE", "HOTEL", "OTHER"]).optional(),
+  arrivalDetails: z.string().max(200).optional(),
 });
 
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
@@ -25,6 +28,9 @@ export const updateBookingSchema = z.object({
   email: z.string().email().optional(),
   phone: z.string().min(5).max(40).optional(),
   notes: z.string().max(1000).nullable().optional(),
+  departureTime: z.string().max(40).nullable().optional(),
+  arrivalMethod: z.enum(["FERRY", "CRUISE", "HOTEL", "OTHER"]).nullable().optional(),
+  arrivalDetails: z.string().max(200).nullable().optional(),
 });
 
 export const blackoutSchema = z.object({
@@ -41,5 +47,5 @@ export const tourUpdateSchema = z.object({
   dailyCapacity: z.number().int().min(1).optional(),
   maxGroupSize: z.number().int().min(1).optional(),
   active: z.boolean().optional(),
-  departureTime: z.string().max(40).nullable().optional(),
+  departureTimes: z.string().max(500).optional(),
 });

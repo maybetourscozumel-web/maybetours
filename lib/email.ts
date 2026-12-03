@@ -34,8 +34,9 @@ export async function sendBookingConfirmationEmail(params: {
   partySize: number;
   totalPriceMXN: number;
   bookingId: string;
+  departureTime?: string;
 }) {
-  const { to, customerName, tourName, date, partySize, totalPriceMXN, bookingId } = params;
+  const { to, customerName, tourName, date, partySize, totalPriceMXN, bookingId, departureTime } = params;
 
   const body = `
     <p style="margin:0 0 4px;color:#0e90a6;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Booking confirmed</p>
@@ -47,6 +48,7 @@ export async function sendBookingConfirmationEmail(params: {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
       ${detailRow("Tour", tourName)}
       ${detailRow("Date", date)}
+      ${departureTime ? detailRow("Departure time", departureTime) : ""}
       ${detailRow("Party size", String(partySize))}
       ${detailRow("Total", `$${totalPriceMXN.toLocaleString()} MXN`)}
       ${detailRow("Booking reference", bookingId, { last: true })}
@@ -56,7 +58,8 @@ export async function sendBookingConfirmationEmail(params: {
     </div>
     <p style="margin:0;color:#374151;font-size:14px;line-height:1.6;">
       <strong>Meeting point:</strong> Marina Cozumel ASIPONA, Carr. Costera Sur Km 6.5, Zona
-      Hotelera Sur, Cozumel. Please arrive about 15–20 minutes before your departure time.
+      Hotelera Sur, Cozumel (<a href="https://maps.app.goo.gl/VbeEBJxoXXLdxRJr8" style="color:#0e90a6;">open in Google Maps</a>).
+      Please arrive about 30 minutes before your departure time.
     </p>
     <p style="margin:16px 0 0;color:#374151;font-size:14px;line-height:1.6;">
       Questions before your trip? Message us anytime on WhatsApp — we're happy to help.
@@ -70,6 +73,13 @@ export async function sendBookingConfirmationEmail(params: {
   });
 }
 
+const ARRIVAL_LABELS: Record<string, string> = {
+  FERRY: "Ferry (Playa del Carmen/Cancún)",
+  CRUISE: "Cruise ship",
+  HOTEL: "Staying in Cozumel (hotel)",
+  OTHER: "Other",
+};
+
 export async function sendAdminBookingAlert(params: {
   tourName: string;
   date: string;
@@ -79,8 +89,23 @@ export async function sendAdminBookingAlert(params: {
   phone: string;
   totalPriceMXN: number;
   source: "ONLINE" | "MANUAL";
+  departureTime?: string;
+  arrivalMethod?: string;
+  arrivalDetails?: string;
 }) {
-  const { tourName, date, partySize, customerName, email, phone, totalPriceMXN, source } = params;
+  const {
+    tourName,
+    date,
+    partySize,
+    customerName,
+    email,
+    phone,
+    totalPriceMXN,
+    source,
+    departureTime,
+    arrivalMethod,
+    arrivalDetails,
+  } = params;
 
   const body = `
     <p style="margin:0 0 4px;color:#e42313;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">
@@ -89,10 +114,13 @@ export async function sendAdminBookingAlert(params: {
     <h1 style="margin:0 0 20px;color:#0b3c66;font-size:22px;line-height:1.3;">${tourName}</h1>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
       ${detailRow("Date", date)}
+      ${departureTime ? detailRow("Departure time", departureTime) : ""}
       ${detailRow("Party size", String(partySize))}
       ${detailRow("Customer", customerName)}
       ${detailRow("Email", email)}
       ${detailRow("Phone", phone)}
+      ${arrivalMethod ? detailRow("Arriving by", ARRIVAL_LABELS[arrivalMethod] ?? arrivalMethod) : ""}
+      ${arrivalDetails ? detailRow("Arrival details", arrivalDetails) : ""}
       ${detailRow("Total", `$${totalPriceMXN.toLocaleString()} MXN`, { last: true })}
     </table>
     <div style="text-align:center;">

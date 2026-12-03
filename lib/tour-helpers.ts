@@ -4,6 +4,7 @@ export type TourWithParsedFields = Omit<Tour, "included" | "excluded" | "highlig
   included: string[];
   excluded: string[];
   highlights: string[];
+  departureTimeSlots: string[];
 };
 
 export function parseTour(tour: Tour): TourWithParsedFields {
@@ -12,7 +13,16 @@ export function parseTour(tour: Tour): TourWithParsedFields {
     included: safeParseArray(tour.included),
     excluded: safeParseArray(tour.excluded),
     highlights: safeParseArray(tour.highlights),
+    departureTimeSlots: parseDepartureTimes(tour.departureTimes),
   };
+}
+
+/** "10:00 AM, 12:00 PM" -> ["10:00 AM", "12:00 PM"]. Empty/unset = no fixed slots. */
+export function parseDepartureTimes(value: string): string[] {
+  return value
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 function safeParseArray(value: string): string[] {
@@ -69,7 +79,7 @@ export function buildTourFAQs(tour: TourWithParsedFields): FAQItem[] {
 
   faqs.push({
     question: "Where do we meet?",
-    answer: `${tour.meetingPoint}. We recommend arriving about 15 minutes before your departure time.`,
+    answer: `${tour.meetingPoint}. We recommend arriving about 30 minutes before your departure time.`,
   });
 
   faqs.push({

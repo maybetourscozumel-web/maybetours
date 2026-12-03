@@ -9,6 +9,7 @@ import {
   PENDING_HOLD_MINUTES,
 } from "@/lib/availability";
 import { createBookingSchema } from "@/lib/validation";
+import { parseDepartureTimes } from "@/lib/tour-helpers";
 import { sendBookingConfirmationEmail, sendAdminBookingAlert } from "@/lib/email";
 import { formatDate } from "@/lib/utils";
 
@@ -23,7 +24,8 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-  const { tourId, date, partySize, name, email, phone, notes } = parsed.data;
+  const { tourId, date, partySize, name, email, phone, notes, departureTime, arrivalMethod, arrivalDetails } =
+    parsed.data;
 
   const tour = await prisma.tour.findUnique({ where: { id: tourId } });
   if (!tour || !tour.active) {
@@ -35,6 +37,11 @@ export async function POST(request: NextRequest) {
       { error: `This tour allows a maximum of ${tour.maxGroupSize} people per booking.` },
       { status: 400 }
     );
+  }
+
+  const availableTimes = parseDepartureTimes(tour.departureTimes);
+  if (availableTimes.length > 0 && !(departureTime && availableTimes.includes(departureTime))) {
+    return NextResponse.json({ error: "Please select a departure time." }, { status: 400 });
   }
 
   const bookingDate = toDateOnly(date);
@@ -73,6 +80,9 @@ export async function POST(request: NextRequest) {
       paymentStatus: "UNPAID",
       source: "ONLINE",
       notes,
+      departureTime: departureTime || null,
+      arrivalMethod: arrivalMethod || null,
+      arrivalDetails: arrivalDetails || null,
       expiresAt,
       customerId: customer.id,
     },
@@ -128,6 +138,7 @@ export async function POST(request: NextRequest) {
       partySize,
       totalPriceMXN,
       bookingId: booking.id,
+      departureTime,
     }),
     sendAdminBookingAlert({
       tourName: tour.name,
@@ -138,6 +149,9 @@ export async function POST(request: NextRequest) {
       phone,
       totalPriceMXN,
       source: "ONLINE",
+      departureTime,
+      arrivalMethod,
+      arrivalDetails,
     }),
   ]);
 

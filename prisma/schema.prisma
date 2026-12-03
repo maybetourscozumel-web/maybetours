@@ -34,7 +34,7 @@ model Tour {
   excluded         String // JSON-encoded string[]
   highlights       String   @default("[]") // JSON-encoded string[]
   meetingPoint     String
-  departureTime    String? // e.g. "9:00 AM" — shown on booking details & reminders
+  departureTimes   String   @default("") // comma-separated slots, e.g. "10:00 AM, 12:00 PM, 2:00 PM" — empty means no fixed slots (private/flexible tours)
   heroImage        String?
   active           Boolean  @default(true)
   sortOrder        Int      @default(0)
@@ -50,6 +50,9 @@ model Booking {
   tourId          String
   tour            Tour      @relation(fields: [tourId], references: [id])
   date            DateTime
+  departureTime   String? // which of the tour's slots the customer picked
+  arrivalMethod   String? // FERRY | CRUISE | HOTEL | OTHER — how the customer is reaching Cozumel
+  arrivalDetails  String? // free text: ship name, hotel name, ferry terminal, etc.
   partySize       Int
   customerName    String
   email           String

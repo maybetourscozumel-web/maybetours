@@ -18,7 +18,10 @@ export type BookingDetail = {
   paymentStatus: string;
   source: string;
   notes: string | null;
-  tour: { name: string; slug: string; departureTime: string | null; meetingPoint: string };
+  departureTime: string | null;
+  arrivalMethod: string | null;
+  arrivalDetails: string | null;
+  tour: { name: string; slug: string; departureTimes: string; meetingPoint: string };
 };
 
 const STATUS_OPTIONS = ["PENDING_PAYMENT", "CONFIRMED", "COMPLETED", "NO_SHOW", "CANCELLED"];
@@ -28,12 +31,16 @@ const PAYMENT_LABELS: Record<string, string> = {
   PAID_MANUAL: "Paid manually",
   REFUNDED: "Refunded",
 };
+const ARRIVAL_LABELS: Record<string, string> = {
+  FERRY: "Ferry (Playa del Carmen/Cancún)",
+  CRUISE: "Cruise ship",
+  HOTEL: "Staying in Cozumel (hotel)",
+  OTHER: "Other",
+};
 
 function buildReminderMessage(b: BookingDetail): string {
   const firstName = b.customerName.trim().split(/\s+/)[0] || b.customerName;
-  const when = b.tour.departureTime
-    ? `${formatDate(b.date)} a las ${b.tour.departureTime}`
-    : formatDate(b.date);
+  const when = b.departureTime ? `${formatDate(b.date)} a las ${b.departureTime}` : formatDate(b.date);
   return [
     `Hola ${firstName}! \u{1F44B} Somos May-Be Tours Cozumel, una empresa familiar.`,
     "",
@@ -107,7 +114,7 @@ export default function BookingDetailModal({
 
         <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <Field label="Date">{formatDate(booking.date)}</Field>
-          <Field label="Departure time">{booking.tour.departureTime ?? "Not set"}</Field>
+          <Field label="Departure time">{booking.departureTime ?? "Not set"}</Field>
           <Field label="Party size">
             {booking.partySize} {booking.partySize === 1 ? "person" : "people"}
           </Field>
@@ -124,6 +131,10 @@ export default function BookingDetailModal({
           </Field>
           <Field label="Payment status">{PAYMENT_LABELS[booking.paymentStatus] ?? booking.paymentStatus}</Field>
           <Field label="Source">{booking.source}</Field>
+          <Field label="Arriving by">
+            {booking.arrivalMethod ? ARRIVAL_LABELS[booking.arrivalMethod] ?? booking.arrivalMethod : "Not provided"}
+          </Field>
+          {booking.arrivalDetails && <Field label="Arrival details">{booking.arrivalDetails}</Field>}
         </div>
 
         <div className="mt-4">
