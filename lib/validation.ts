@@ -41,4 +41,5 @@ export const tourUpdateSchema = z.object({
   dailyCapacity: z.number().int().min(1).optional(),
   maxGroupSize: z.number().int().min(1).optional(),
   active: z.boolean().optional(),
+  departureTime: z.string().max(40).nullable().optional(),
 });

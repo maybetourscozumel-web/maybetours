@@ -34,6 +34,7 @@ model Tour {
   excluded         String // JSON-encoded string[]
   highlights       String   @default("[]") // JSON-encoded string[]
   meetingPoint     String
+  departureTime    String? // e.g. "9:00 AM" — shown on booking details & reminders
   heroImage        String?
   active           Boolean  @default(true)
   sortOrder        Int      @default(0)

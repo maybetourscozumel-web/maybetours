@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
 
   const bookings = await prisma.booking.findMany({
     where,
-    include: { tour: { select: { name: true, slug: true } } },
+    include: { tour: { select: { name: true, slug: true, departureTime: true, meetingPoint: true } } },
     orderBy: { date: "asc" },
   });
 

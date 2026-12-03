@@ -3,21 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import { Download } from "lucide-react";
 import { formatDate, formatMXN, cn } from "@/lib/utils";
+import BookingDetailModal, { type BookingDetail } from "./BookingDetailModal";
 
-type Booking = {
-  id: string;
-  date: string;
-  partySize: number;
-  customerName: string;
-  email: string;
-  phone: string;
-  totalPriceMXN: number;
-  status: string;
-  paymentStatus: string;
-  source: string;
-  notes: string | null;
-  tour: { name: string; slug: string };
-};
+type Booking = BookingDetail;
 
 const STATUS_OPTIONS = ["PENDING_PAYMENT", "CONFIRMED", "COMPLETED", "NO_SHOW", "CANCELLED"];
 
@@ -34,6 +22,7 @@ export default function BookingsTable() {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -162,17 +151,22 @@ export default function BookingsTable() {
               </tr>
             ) : (
               bookings.map((b) => (
-                <tr key={b.id} className="hover:bg-white/[0.03]">
+                <tr
+                  key={b.id}
+                  onClick={() => setSelectedId(b.id)}
+                  className="cursor-pointer hover:bg-white/[0.03]"
+                >
                   <td className="px-4 py-3 font-medium text-white">{formatDate(b.date)}</td>
                   <td className="px-4 py-3 text-white">{b.tour.name}</td>
                   <td className="px-4 py-3">
                     <p className="font-medium text-white">{b.customerName}</p>
                     <p className="text-xs text-white/40">{b.email}</p>
+                    <p className="text-xs text-white/40">{b.phone}</p>
                   </td>
                   <td className="px-4 py-3 text-white">{b.partySize}</td>
                   <td className="px-4 py-3 text-white">{formatMXN(b.totalPriceMXN)}</td>
                   <td className="px-4 py-3 text-xs text-white/50">{b.source}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                     <select
                       value={b.status}
                       onChange={(e) => updateStatus(b.id, e.target.value)}
@@ -194,6 +188,18 @@ export default function BookingsTable() {
           </tbody>
         </table>
       </div>
+
+      {selectedId &&
+        (() => {
+          const selected = bookings.find((b) => b.id === selectedId);
+          return selected ? (
+            <BookingDetailModal
+              booking={selected}
+              onClose={() => setSelectedId(null)}
+              onStatusChange={updateStatus}
+            />
+          ) : null;
+        })()}
     </div>
   );
 }

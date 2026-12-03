@@ -10,6 +10,7 @@ type Tour = {
   dailyCapacity: number;
   maxGroupSize: number;
   active: boolean;
+  departureTime: string | null;
 };
 
 export default function AdminToursPage() {
@@ -52,13 +53,14 @@ export default function AdminToursPage() {
               <th className="px-4 py-3">Price (MXN)</th>
               <th className="px-4 py-3">Daily Capacity</th>
               <th className="px-4 py-3">Max Party</th>
+              <th className="px-4 py-3">Departure Time</th>
               <th className="px-4 py-3">Active</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-white/40">
+                <td colSpan={6} className="px-4 py-8 text-center text-white/40">
                   Loading…
                 </td>
               </tr>
@@ -102,6 +104,18 @@ export default function AdminToursPage() {
                         if (v !== t.maxGroupSize) saveTour(t.id, { maxGroupSize: v });
                       }}
                       className="border-border-strong w-20 rounded-lg border bg-white/5 px-2 py-1 text-white"
+                    />
+                  </td>
+                  <td className="px-4 py-3">
+                    <input
+                      type="text"
+                      placeholder="e.g. 9:00 AM"
+                      defaultValue={t.departureTime ?? ""}
+                      onBlur={(e) => {
+                        const v = e.target.value.trim() || null;
+                        if (v !== t.departureTime) saveTour(t.id, { departureTime: v });
+                      }}
+                      className="border-border-strong w-28 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
                     />
                   </td>
                   <td className="px-4 py-3">
