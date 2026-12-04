@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/brand/boat-hero.webp",
+        url: "/brand/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "May-Be Tours boat in the waters of Cozumel",
+        alt: "Guests enjoying the water with May-Be Tours in Cozumel",
       },
     ],
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "May-Be Tours Cozumel | Snorkeling, Diving & Cruise Excursions",
     description: DEFAULT_DESCRIPTION,
-    images: ["/brand/boat-hero.webp"],
+    images: ["/brand/hero.jpg"],
   },
   robots: {
     index: true,

@@ -116,7 +116,7 @@ export default async function HomePage() {
     name: BUSINESS.name,
     description: BUSINESS.description,
     url,
-    image: `${url}/brand/boat-hero.webp`,
+    image: `${url}/brand/hero.jpg`,
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     priceRange: "$$",
@@ -204,8 +204,8 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-brand-navy">
         <div className="absolute inset-0">
           <Image
-            src="/brand/boat-hero.webp"
-            alt="May-Be Tours boat in the waters of Cozumel"
+            src="/brand/hero.jpg"
+            alt="Guests enjoying the water with May-Be Tours in Cozumel"
             fill
             priority
             className="animate-ken-burns object-cover"
