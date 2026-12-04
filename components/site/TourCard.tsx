@@ -70,10 +70,14 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
             {tour.badge}
           </span>
         )}
-        <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow-sm">
-          {tour.shortName ?? tour.name}
-        </h3>
-        {tour.subtitle && <p className="text-sm text-white/70 drop-shadow-sm">{tour.subtitle}</p>}
+        <div className="flex flex-col">
+          <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow-sm">
+            {tour.shortName ?? tour.name}
+          </h3>
+          {tour.subtitle && (
+            <p className="text-sm text-white/70 drop-shadow-sm">{tour.subtitle}</p>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

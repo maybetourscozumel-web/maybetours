@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import TourCard from "./TourCard";
 import { CATEGORY_LABELS, type TourWithParsedFields } from "@/lib/tour-helpers";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,17 @@ import { cn } from "@/lib/utils";
 const CATEGORY_ORDER = ["SNORKELING", "DIVING", "WATERSPORT", "PRIVATE"];
 
 export default function ToursFilter({ tours }: { tours: TourWithParsedFields[] }) {
+  const searchParams = useSearchParams();
   const [active, setActive] = useState<string>("ALL");
+
+  // `?category=watersport` (from a link elsewhere on the site) preselects that filter.
+  useEffect(() => {
+    const fromUrl = searchParams.get("category")?.toUpperCase();
+    if (fromUrl && CATEGORY_ORDER.includes(fromUrl)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the initial filter from the URL, not derived state
+      setActive(fromUrl);
+    }
+  }, [searchParams]);
 
   const availableCategories = useMemo(
     () => CATEGORY_ORDER.filter((cat) => tours.some((t) => t.category === cat)),

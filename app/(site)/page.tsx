@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import { BUSINESS, siteUrl } from "@/lib/business";
 import { mxnToUsd } from "@/lib/currency";
 import TourCard from "@/components/site/TourCard";
-import TourQuiz from "@/components/site/TourQuiz";
+import QuickPicks from "@/components/site/QuickPicks";
 import MarineLifeGuide from "@/components/site/MarineLifeGuide";
 import Reveal from "@/components/site/Reveal";
 import CountUp from "@/components/site/CountUp";
@@ -210,8 +210,8 @@ export default async function HomePage() {
             priority
             className="animate-ken-burns object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/70 via-brand-navy/10 to-transparent" />
+          {/* Lighter overlay — just enough gradient at the bottom for the text to read, letting the photo show through. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/30 to-transparent" />
         </div>
         <div className="animate-float-blob pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-yellow/20 blur-3xl" />
         <div
@@ -224,10 +224,7 @@ export default async function HomePage() {
             <Waves className="h-3.5 w-3.5 text-brand-yellow" />
             Cozumel, Quintana Roo, México
           </span>
-          <h1
-            className="animate-fade-up font-display mt-5 max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl"
-            style={{ animationDelay: "0.1s" }}
-          >
+          <h1 className="font-display mt-5 max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl">
             Snorkel Cozumel&apos;s best reefs
           </h1>
           <p
@@ -237,10 +234,7 @@ export default async function HomePage() {
             Palancar, Colombia &amp; El Cielo — crystal-clear water, sea turtles, and local
             guides. Reserve your spot online in minutes.
           </p>
-          <div
-            className="animate-fade-up mt-9 flex flex-wrap gap-4"
-            style={{ animationDelay: "0.3s" }}
-          >
+          <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href="/tours"
               className="group inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-red/30 transition hover:bg-brand-red/90"
@@ -354,7 +348,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <TourQuiz tours={parsedTours} />
+      <QuickPicks />
 
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
