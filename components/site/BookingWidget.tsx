@@ -21,6 +21,7 @@ import { BUSINESS } from "@/lib/business";
 import { useCurrency } from "@/lib/hooks/useCurrency";
 import { formatPrice, tourUnitPrice, tourTotalPrice } from "@/lib/currency";
 import { isSlotCruiseSafe } from "@/lib/cruise";
+import { trackSelectDate, trackBeginCheckout } from "@/lib/analytics";
 import type { DayAvailability } from "@/lib/availability";
 import DatePickerCalendar from "./DatePickerCalendar";
 
@@ -181,6 +182,7 @@ export default function BookingWidget({
     setDate(value);
     setRemaining(dayRemaining);
     setCalendarOpen(false);
+    trackSelectDate({ tourSlug: tourId, date: value });
   }
 
   function pickQuickDate(value: string) {
@@ -207,6 +209,7 @@ export default function BookingWidget({
     setError(v);
     if (v) return;
     setStep("details");
+    trackBeginCheckout({ tourName, tourSlug: tourId, value: totalPrice, currency });
   }
 
   function validateDetails(): boolean {

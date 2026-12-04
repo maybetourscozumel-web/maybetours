@@ -14,6 +14,7 @@ import TourGallery from "@/components/site/TourGallery";
 import LocationMap from "@/components/site/LocationMap";
 import TourCard from "@/components/site/TourCard";
 import ReviewsStrip from "@/components/site/ReviewsStrip";
+import ViewItemTracker from "@/components/site/ViewItemTracker";
 import { Check, X, ChevronLeft, MapPin } from "lucide-react";
 
 // Prices, availability and visibility are edited live from /admin/tours and
@@ -109,6 +110,7 @@ export default async function TourDetailPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 lg:pb-10">
+      <ViewItemTracker tourName={parsed.name} tourSlug={parsed.slug} priceMXN={parsed.priceMXN} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}

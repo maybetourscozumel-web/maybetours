@@ -2,9 +2,10 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 import { formatDate } from "@/lib/utils";
-import { formatTourTotal, isCurrency } from "@/lib/currency";
+import { formatTourTotal, isCurrency, tourTotalPrice } from "@/lib/currency";
 import { CheckCircle2, Clock } from "lucide-react";
 import ConfettiBurst from "@/components/site/ConfettiBurst";
+import PurchaseTracker from "@/components/site/PurchaseTracker";
 
 type Props = {
   searchParams: Promise<{ session_id?: string; bookingId?: string }>;
@@ -51,7 +52,16 @@ export default async function ConfirmationPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-20 sm:px-6">
-      {isConfirmed && <ConfettiBurst />}
+      {isConfirmed && (
+        <>
+          <ConfettiBurst />
+          <PurchaseTracker
+            bookingId={booking.id}
+            value={tourTotalPrice(booking.tour, booking.partySize, currency)}
+            currency={currency}
+          />
+        </>
+      )}
       <div className="flex flex-col items-center text-center">
         {isConfirmed ? (
           <CheckCircle2 className="animate-pop-in text-brand-ocean h-14 w-14" />

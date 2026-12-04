@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { BUSINESS, siteUrl } from "@/lib/business";
+import Analytics from "@/components/Analytics";
+import WhatsAppClickTracker from "@/components/WhatsAppClickTracker";
 import "./globals.css";
 
 // Single geometric, modern sans used for everything — headings and body —
@@ -80,6 +82,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${jakarta.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="bg-background flex min-h-full flex-col text-[var(--foreground)]">
+        <Analytics />
+        <WhatsAppClickTracker />
         {children}
       </body>
     </html>
