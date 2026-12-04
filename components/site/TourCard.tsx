@@ -42,7 +42,7 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
       href={`/tours/${tour.slug}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group border-border-soft bg-surface flex flex-col overflow-hidden rounded-2xl border shadow-sm [transition:transform_0.15s_ease-out,box-shadow_0.3s_ease] hover:shadow-xl hover:shadow-black/30"
+      className="group border-border-light bg-surface-light-card flex flex-col overflow-hidden rounded-2xl border shadow-sm [transition:transform_0.15s_ease-out,box-shadow_0.3s_ease] hover:shadow-xl hover:shadow-black/20"
     >
       <div
         className={cn(
@@ -81,14 +81,14 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="line-clamp-2 text-sm text-white/60">{tour.shortDescription}</p>
-        <span className="text-brand-ocean flex w-fit items-center gap-1 text-xs font-semibold">
-          <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+        <p className="text-ink-muted line-clamp-2 text-sm">{tour.shortDescription}</p>
+        <span className="text-ink flex w-fit items-center gap-1 text-xs font-semibold">
+          <BadgeCheck className="text-brand-ocean h-3.5 w-3.5 shrink-0" />
           Free cancellation
         </span>
 
-        <div className="border-border-soft mt-auto flex items-end justify-between border-t pt-3">
-          <div className="flex flex-col gap-1.5 text-xs font-medium text-white/60">
+        <div className="border-border-light mt-auto flex items-end justify-between border-t pt-3">
+          <div className="text-ink-muted flex flex-col gap-1.5 text-xs font-medium">
             <span className="flex items-center gap-1.5">
               <Clock className="text-brand-ocean h-3.5 w-3.5 shrink-0" />
               {formatDuration(tour.durationMinutes)}
@@ -99,10 +99,10 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
             </span>
           </div>
           <div className="text-right">
-            <p className="text-brand-yellow text-lg font-extrabold">
+            <p className="text-brand-red text-lg font-extrabold">
               {formatPrice(tourUnitPrice(tour.priceMXN, currency), currency)}
             </p>
-            <p className="text-xs text-white/50">
+            <p className="text-ink-muted text-xs">
               {tour.priceType === "PER_PERSON" ? "per person" : "per boat"}
             </p>
           </div>

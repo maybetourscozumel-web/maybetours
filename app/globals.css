@@ -21,6 +21,16 @@
   --surface-hover: #15578d;
   --border-soft: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Light ("arena") section scale — used for the body sections between the
+     navy hero and navy footer/CTA (tours, how-it-works, gallery, FAQ). Ink
+     colors are tuned to clear WCAG AA (4.5:1) against both --surface-light
+     and white card fills. */
+  --surface-light: #f6efe0;
+  --surface-light-card: #ffffff;
+  --ink: #0b3c66;
+  --ink-muted: #51677d;
+  --border-light: rgba(11, 60, 102, 0.12);
 }
 
 @theme inline {
@@ -37,6 +47,11 @@
   --color-surface-hover: var(--surface-hover);
   --color-border-soft: var(--border-soft);
   --color-border-strong: var(--border-strong);
+  --color-surface-light: var(--surface-light);
+  --color-surface-light-card: var(--surface-light-card);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-light: var(--border-light);
   --font-sans: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-jakarta);

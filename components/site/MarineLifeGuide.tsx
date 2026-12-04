@@ -65,13 +65,13 @@ export default function MarineLifeGuide() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-10 max-w-2xl">
-        <span className="text-brand-yellow text-sm font-bold uppercase tracking-wide">
+        <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
           Field Guide
         </span>
-        <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           What you&apos;ll see underwater
         </h2>
-        <p className="mt-2 text-white/60">
+        <p className="text-ink-muted mt-2">
           Cozumel&apos;s marine park is one of the richest reef systems in the Caribbean. Tap a
           creature to learn more — and see which tour gets you there.
         </p>
@@ -85,10 +85,10 @@ export default function MarineLifeGuide() {
               type="button"
               onClick={() => setActive(i)}
               className={cn(
-                "flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition lg:shrink",
+                "flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left shadow-sm transition lg:shrink",
                 i === active
-                  ? "border-brand-red bg-brand-red/10 shadow-sm"
-                  : "border-white/10 bg-white/5 hover:border-white/20"
+                  ? "border-brand-red bg-brand-red/10"
+                  : "border-border-light bg-surface-light-card hover:border-brand-navy/20"
               )}
             >
               <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
@@ -97,7 +97,7 @@ export default function MarineLifeGuide() {
               <span
                 className={cn(
                   "whitespace-nowrap text-sm font-bold lg:whitespace-normal",
-                  i === active ? "text-brand-red-light" : "text-white"
+                  i === active ? "text-brand-red" : "text-ink"
                 )}
               >
                 {c.name}

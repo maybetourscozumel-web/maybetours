@@ -286,19 +286,20 @@ export default async function HomePage() {
         </svg>
       </section>
 
+      <div className="bg-surface-light">
       {/* Stats */}
-      <section className="bg-surface-deep">
+      <section>
         <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {STATS.map((stat, i) => (
               <Reveal key={stat.label} delay={i * 80}>
-                <div className="flex flex-col gap-2 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-                  <stat.icon className="text-brand-yellow h-5 w-5" />
-                  <p className="font-display text-2xl font-bold text-white sm:text-3xl">
+                <div className="bg-surface-light-card border-border-light flex flex-col gap-2 rounded-2xl border p-5 shadow-sm">
+                  <stat.icon className="text-brand-red h-5 w-5" />
+                  <p className="text-ink font-display text-2xl font-bold sm:text-3xl">
                     <CountUp target={stat.target} decimals={stat.decimals} suffix={stat.suffix} />
                   </p>
-                  <p className="text-sm font-semibold text-white/80">{stat.label}</p>
-                  <p className="text-xs text-white/50">{stat.sub}</p>
+                  <p className="text-ink text-sm font-semibold">{stat.label}</p>
+                  <p className="text-ink-muted text-xs">{stat.sub}</p>
                 </div>
               </Reveal>
             ))}
@@ -309,39 +310,39 @@ export default async function HomePage() {
       {/* Arrival-based routing — cruise ship & Playa del Carmen day-trippers */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-brand-yellow text-sm font-bold uppercase tracking-wide">
+          <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
             Arriving to Cozumel
           </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             However you&apos;re getting here, we&apos;ve got you covered
           </h2>
         </div>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <Link
             href="/cruise-excursions"
-            className="group border-border-soft bg-surface flex flex-col gap-3 rounded-2xl border p-6 shadow-sm transition hover:shadow-xl hover:shadow-black/30"
+            className="group border-border-light bg-surface-light-card flex flex-col gap-3 rounded-2xl border p-6 shadow-sm transition hover:shadow-xl hover:shadow-black/10"
           >
-            <Anchor className="text-brand-yellow h-6 w-6" />
-            <h3 className="text-lg font-bold text-white">On a cruise ship?</h3>
-            <p className="text-sm text-white/60">
+            <Anchor className="text-brand-red h-6 w-6" />
+            <h3 className="text-ink text-lg font-bold">On a cruise ship?</h3>
+            <p className="text-ink-muted text-sm">
               A short taxi ride from Puerta Maya and the International Pier. See which tours fit
               your port day and how to book before you even dock.
             </p>
-            <span className="text-brand-ocean mt-auto flex items-center gap-1 text-sm font-bold group-hover:text-white">
+            <span className="text-brand-navy mt-auto flex items-center gap-1 text-sm font-bold">
               Cruise excursion guide <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
           <Link
             href="/playa-del-carmen"
-            className="group border-border-soft bg-surface flex flex-col gap-3 rounded-2xl border p-6 shadow-sm transition hover:shadow-xl hover:shadow-black/30"
+            className="group border-border-light bg-surface-light-card flex flex-col gap-3 rounded-2xl border p-6 shadow-sm transition hover:shadow-xl hover:shadow-black/10"
           >
-            <Waves className="text-brand-yellow h-6 w-6" />
-            <h3 className="text-lg font-bold text-white">Staying in Playa del Carmen?</h3>
-            <p className="text-sm text-white/60">
+            <Waves className="text-brand-red h-6 w-6" />
+            <h3 className="text-ink text-lg font-bold">Staying in Playa del Carmen?</h3>
+            <p className="text-ink-muted text-sm">
               Hop on the ferry to Cozumel and have your tour already booked and confirmed when
               you land. Here&apos;s exactly how to plan the day.
             </p>
-            <span className="text-brand-ocean mt-auto flex items-center gap-1 text-sm font-bold group-hover:text-white">
+            <span className="text-brand-navy mt-auto flex items-center gap-1 text-sm font-bold">
               Day-trip guide <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
@@ -353,16 +354,16 @@ export default async function HomePage() {
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-brand-yellow text-sm font-bold uppercase tracking-wide">
+          <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
             How it works
           </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Booking your tour takes three steps
           </h2>
         </div>
         <div className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div
-            className="absolute left-0 right-0 top-7 hidden h-px bg-white/10 sm:block"
+            className="border-border-light absolute left-0 right-0 top-7 hidden h-px border-t sm:block"
             aria-hidden="true"
           />
           {STEPS.map((step, i) => (
@@ -371,14 +372,14 @@ export default async function HomePage() {
               delay={i * 120}
               className="relative flex flex-col items-center text-center"
             >
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white shadow-md ring-1 ring-white/15 backdrop-blur">
-                <step.icon className="h-6 w-6 text-white" />
-                <span className="bg-brand-yellow absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-brand-navy">
+              <div className="bg-surface-light-card border-border-light text-brand-navy relative z-10 flex h-14 w-14 items-center justify-center rounded-full border shadow-md">
+                <step.icon className="h-6 w-6" />
+                <span className="bg-brand-red absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white">
                   {i + 1}
                 </span>
               </div>
-              <h3 className="mt-5 text-lg font-bold text-white">{step.title}</h3>
-              <p className="mt-2 max-w-xs text-sm text-white/60">{step.body}</p>
+              <h3 className="text-ink mt-5 text-lg font-bold">{step.title}</h3>
+              <p className="text-ink-muted mt-2 max-w-xs text-sm">{step.body}</p>
             </Reveal>
           ))}
         </div>
@@ -388,19 +389,19 @@ export default async function HomePage() {
       <section id="tours" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-10 flex items-end justify-between">
           <div>
-            <span className="text-brand-yellow text-sm font-bold uppercase tracking-wide">
+            <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
               Our Tours
             </span>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Pick your adventure
             </h2>
-            <p className="mt-2 text-white/60">
+            <p className="text-ink-muted mt-2">
               Shared boat trips, private charters, and watersports — something for every group.
             </p>
           </div>
           <Link
             href="/tours"
-            className="hover:text-brand-yellow hidden items-center gap-1 text-sm font-bold text-white/80 sm:flex"
+            className="text-ink hover:text-brand-red hidden items-center gap-1 text-sm font-bold sm:flex"
           >
             View all tours <ArrowRight className="h-4 w-4" />
           </Link>
@@ -415,7 +416,7 @@ export default async function HomePage() {
         <div className="mt-8 text-center sm:hidden">
           <Link
             href="/tours"
-            className="text-brand-yellow inline-flex items-center gap-1 text-sm font-bold"
+            className="text-brand-red inline-flex items-center gap-1 text-sm font-bold"
           >
             View all tours <ArrowRight className="h-4 w-4" />
           </Link>
@@ -427,10 +428,10 @@ export default async function HomePage() {
       {/* Gallery */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-10">
-          <span className="text-brand-yellow text-sm font-bold uppercase tracking-wide">
+          <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
             On the Water
           </span>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Real moments from recent trips
           </h2>
         </div>
@@ -440,7 +441,7 @@ export default async function HomePage() {
               key={img.src}
               delay={i * 60}
               className={cn(
-                "bg-surface group relative aspect-square overflow-hidden rounded-xl sm:aspect-auto",
+                "bg-surface-light-card group relative aspect-square overflow-hidden rounded-xl shadow-sm sm:aspect-auto",
                 img.span
               )}
             >
@@ -458,10 +459,10 @@ export default async function HomePage() {
       </section>
 
       {/* About */}
-      <section id="about" className="bg-surface-deep py-20 text-white">
+      <section id="about" className="py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:items-center">
           <Reveal className="relative">
-            <div className="relative h-72 overflow-hidden rounded-3xl sm:h-96">
+            <div className="relative h-72 overflow-hidden rounded-3xl shadow-lg sm:h-96">
               <Image
                 src="/brand/storefront.jpg"
                 alt="May-Be Tours Cozumel storefront at Marina Cozumel"
@@ -470,7 +471,7 @@ export default async function HomePage() {
               />
             </div>
             <div className="absolute -bottom-6 -right-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:-right-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-yellow/20">
+              <div className="bg-brand-red/15 flex h-11 w-11 items-center justify-center rounded-full">
                 <Users className="h-5 w-5 text-brand-navy" />
               </div>
               <div>
@@ -480,13 +481,13 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <span className="text-sm font-bold uppercase tracking-wide text-brand-yellow">
+            <span className="text-brand-red text-sm font-bold uppercase tracking-wide">
               About Us
             </span>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-ink font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Creating memories out of fun
             </h2>
-            <p className="mt-4 text-white/80">
+            <p className="text-ink-muted mt-4">
               May-Be Tours Cozumel has been taking locals and visitors out onto the reefs of
               Cozumel&apos;s Marine Park for years. Our certified captains and guides know exactly
               where the turtles, rays and reef fish are hiding — and how to keep every trip safe,
@@ -501,16 +502,17 @@ export default async function HomePage() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10"
+                  className="bg-surface-light-card border-border-light flex items-start gap-3 rounded-xl border p-3 shadow-sm"
                 >
-                  <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-yellow" />
-                  <span className="text-sm text-white/80">{item}</span>
+                  <ShieldCheck className="text-brand-red mt-0.5 h-4 w-4 flex-shrink-0" />
+                  <span className="text-ink-muted text-sm">{item}</span>
                 </div>
               ))}
             </div>
           </Reveal>
         </div>
       </section>
+      </div>
 
       {/* Final CTA */}
       <section className="bg-background relative overflow-hidden">
