@@ -18,25 +18,27 @@ export default function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
-  const [started, setStarted] = useState(false);
+  // Starts at the real final value — so it's correct with no JS, and on first
+  // paint before the animation (if any) kicks in; never a bare "0".
+  const [value, setValue] = useState(target);
+  const [animating, setAnimating] = useState(false);
 
   // Trigger once the number is on screen — same hardened visibility check
-  // as Reveal, so a fast scroll/anchor jump can't skip it and leave it at 0.
+  // as Reveal, so a fast scroll/anchor jump can't skip it and leave it wrong.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- respecting a media query at mount, not derived state
-      setStarted(true);
-      return;
+    function start() {
+      setValue(0);
+      setAnimating(true);
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setStarted(true);
+          start();
           observer.disconnect();
         }
       },
@@ -46,7 +48,7 @@ export default function CountUp({
 
     const rect = el.getBoundingClientRect();
     if (rect.bottom > -200 && rect.top < window.innerHeight + 200) {
-      setStarted(true);
+      start();
       observer.disconnect();
     }
 
@@ -54,7 +56,7 @@ export default function CountUp({
   }, []);
 
   useEffect(() => {
-    if (!started) return;
+    if (!animating) return;
     let raf: number;
     const start = performance.now();
 
@@ -67,7 +69,7 @@ export default function CountUp({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [started, target, duration]);
+  }, [animating, target, duration]);
 
   return (
     <span ref={ref} className={className}>

@@ -107,7 +107,7 @@ export default async function HomePage() {
     orderBy: { sortOrder: "asc" },
   });
   const parsedTours = tours.map(parseTour);
-  const featured = parsedTours.slice(0, 6);
+  const featured = parsedTours;
 
   const url = siteUrl();
   const businessSchema = {

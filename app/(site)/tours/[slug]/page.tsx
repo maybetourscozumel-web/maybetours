@@ -13,6 +13,7 @@ import FAQAccordion from "@/components/site/FAQAccordion";
 import TourGallery from "@/components/site/TourGallery";
 import LocationMap from "@/components/site/LocationMap";
 import TourCard from "@/components/site/TourCard";
+import ReviewsStrip from "@/components/site/ReviewsStrip";
 import { Check, X, ChevronLeft, MapPin } from "lucide-react";
 
 // Prices, availability and visibility are edited live from /admin/tours and
@@ -129,7 +130,8 @@ export default async function TourDetailPage({ params }: Props) {
       </Link>
       <TourGallery
         photos={getTourPhotos(parsed.slug, parsed.heroImage)}
-        name={parsed.name}
+        name={parsed.shortName ?? parsed.name}
+        subtitle={parsed.subtitle ?? undefined}
         categoryLabel={CATEGORY_LABELS[parsed.category] ?? parsed.category}
         gradient={CATEGORY_GRADIENTS[parsed.category] ?? "from-brand-ocean to-brand-navy"}
       />
@@ -224,6 +226,9 @@ export default async function TourDetailPage({ params }: Props) {
             stripeEnabled={stripeEnabled}
             departureTimeSlots={parsed.departureTimeSlots}
           />
+          <div className="mt-6">
+            <ReviewsStrip tourSlug={parsed.slug} />
+          </div>
         </div>
       </div>
 

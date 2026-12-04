@@ -303,10 +303,15 @@ export default function BookingWidget({
           <p className="text-brand-yellow text-2xl font-extrabold">
             {formatPrice(unitPrice, currency)}
           </p>
-          <span className="flex items-center gap-1 text-xs font-semibold text-white/60">
+          <a
+            href={BUSINESS.socials.tripadvisor}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-xs font-semibold text-white/60 hover:text-white"
+          >
             <Star className="h-3.5 w-3.5 fill-brand-yellow text-brand-yellow" />
-            {BUSINESS.rating.value} · {BUSINESS.rating.count}+ reviews
-          </span>
+            {BUSINESS.rating.value} on TripAdvisor · {BUSINESS.rating.count}+ reviews
+          </a>
         </div>
         <p className="text-sm text-white/50">
           {priceType === "PER_PERSON" ? "per person" : "per private boat"}

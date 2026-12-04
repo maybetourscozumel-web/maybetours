@@ -9,11 +9,13 @@ import Lightbox from "./Lightbox";
 export default function TourGallery({
   photos,
   name,
+  subtitle,
   categoryLabel,
   gradient,
 }: {
   photos: string[];
   name: string;
+  subtitle?: string;
   categoryLabel: string;
   gradient: string;
 }) {
@@ -27,6 +29,11 @@ export default function TourGallery({
       <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-sm sm:text-4xl">
         {name}
       </h1>
+      {subtitle && (
+        <p className="mt-1 max-w-2xl text-base text-white/80 drop-shadow-sm sm:text-lg">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 

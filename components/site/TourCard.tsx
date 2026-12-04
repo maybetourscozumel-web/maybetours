@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Users } from "lucide-react";
+import { Clock, Users, BadgeCheck } from "lucide-react";
 import { formatDuration, cn } from "@/lib/utils";
 import { CATEGORY_LABELS, type TourWithParsedFields } from "@/lib/tour-helpers";
 import { useCurrency } from "@/lib/hooks/useCurrency";
@@ -65,18 +65,23 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-navy">
           {CATEGORY_LABELS[tour.category] ?? tour.category}
         </span>
-        {tour.isPrivate && (
+        {tour.badge && (
           <span className="absolute right-4 top-14 rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-navy">
-            Private
+            {tour.badge}
           </span>
         )}
         <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow-sm">
-          {tour.name}
+          {tour.shortName ?? tour.name}
         </h3>
+        {tour.subtitle && <p className="text-sm text-white/70 drop-shadow-sm">{tour.subtitle}</p>}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="line-clamp-2 text-sm text-white/60">{tour.shortDescription}</p>
+        <span className="text-brand-ocean flex w-fit items-center gap-1 text-xs font-semibold">
+          <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+          Free cancellation
+        </span>
 
         <div className="border-border-soft mt-auto flex items-end justify-between border-t pt-3">
           <div className="flex flex-col gap-1.5 text-xs font-medium text-white/60">

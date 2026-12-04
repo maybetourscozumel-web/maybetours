@@ -21,6 +21,9 @@ model Tour {
   id               String   @id @default(cuid())
   slug             String   @unique
   name             String
+  shortName        String? // compact name for cards/H1 — <title>/name stays long for SEO
+  subtitle         String? // shown under shortName (e.g. "Palancar, Colombia & El Cielo")
+  badge            String? // e.g. "Most popular", "Quick & fun", "Private" — shown on the card
   shortDescription String
   description      String
   durationMinutes  Int

@@ -44,6 +44,9 @@ export const blackoutSchema = z.object({
 
 export const tourUpdateSchema = z.object({
   name: z.string().min(1).optional(),
+  shortName: z.string().max(60).nullable().optional(),
+  subtitle: z.string().max(120).nullable().optional(),
+  badge: z.string().max(40).nullable().optional(),
   shortDescription: z.string().min(1).optional(),
   description: z.string().min(1).optional(),
   priceMXN: z.number().int().min(0).optional(),

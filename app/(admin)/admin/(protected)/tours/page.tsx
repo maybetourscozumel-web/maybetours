@@ -5,6 +5,9 @@ import { useEffect, useState } from "react";
 type Tour = {
   id: string;
   name: string;
+  shortName: string | null;
+  subtitle: string | null;
+  badge: string | null;
   priceMXN: number;
   priceType: string;
   dailyCapacity: number;
@@ -50,6 +53,7 @@ export default function AdminToursPage() {
           <thead className="border-border-soft border-b bg-white/[0.03] text-xs font-semibold uppercase tracking-wide text-white/50">
             <tr>
               <th className="px-4 py-3">Tour</th>
+              <th className="px-4 py-3">Short Name / Subtitle / Badge</th>
               <th className="px-4 py-3">Price (MXN)</th>
               <th className="px-4 py-3">Daily Capacity</th>
               <th className="px-4 py-3">Max Party</th>
@@ -60,7 +64,7 @@ export default function AdminToursPage() {
           <tbody className="divide-y divide-white/5">
             {loading ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-white/40">
+                <td colSpan={7} className="px-4 py-8 text-center text-white/40">
                   Loading…
                 </td>
               </tr>
@@ -72,6 +76,40 @@ export default function AdminToursPage() {
                     <span className="ml-2 text-xs text-white/40">
                       ({t.priceType === "PER_PERSON" ? "per person" : "per boat"})
                     </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-col gap-1">
+                      <input
+                        type="text"
+                        placeholder="Short name"
+                        defaultValue={t.shortName ?? ""}
+                        onBlur={(e) => {
+                          const v = e.target.value.trim() || null;
+                          if (v !== t.shortName) saveTour(t.id, { shortName: v });
+                        }}
+                        className="border-border-strong w-40 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Subtitle"
+                        defaultValue={t.subtitle ?? ""}
+                        onBlur={(e) => {
+                          const v = e.target.value.trim() || null;
+                          if (v !== t.subtitle) saveTour(t.id, { subtitle: v });
+                        }}
+                        className="border-border-strong w-40 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Badge (e.g. Most popular)"
+                        defaultValue={t.badge ?? ""}
+                        onBlur={(e) => {
+                          const v = e.target.value.trim() || null;
+                          if (v !== t.badge) saveTour(t.id, { badge: v });
+                        }}
+                        className="border-border-strong w-40 rounded-lg border bg-white/5 px-2 py-1 text-white placeholder:text-white/30"
+                      />
+                    </div>
                   </td>
                   <td className="px-4 py-3">
                     <input
