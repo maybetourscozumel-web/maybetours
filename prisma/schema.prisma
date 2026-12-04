@@ -58,6 +58,7 @@ model Booking {
   email           String
   phone           String
   totalPriceMXN   Int
+  currency        String    @default("MXN") // USD | MXN — currency the customer saw/paid, for display only; totalPriceMXN is always the real peso bookkeeping total
   status          String    @default("PENDING_PAYMENT") // PENDING_PAYMENT | CONFIRMED | CANCELLED | COMPLETED | NO_SHOW
   paymentStatus   String    @default("UNPAID") // UNPAID | PAID_ONLINE | PAID_MANUAL | REFUNDED
   stripeSessionId String?   @unique

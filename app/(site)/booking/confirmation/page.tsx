@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
-import { formatDate, formatMXN } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { formatTourTotal, isCurrency } from "@/lib/currency";
 import { CheckCircle2, Clock } from "lucide-react";
 import ConfettiBurst from "@/components/site/ConfettiBurst";
 
@@ -45,6 +46,8 @@ export default async function ConfirmationPage({ searchParams }: Props) {
   }
 
   const isConfirmed = booking.status === "CONFIRMED";
+  const currency = isCurrency(booking.currency) ? booking.currency : "MXN";
+  const totalDisplay = formatTourTotal(booking.tour, booking.partySize, currency);
 
   return (
     <div className="mx-auto max-w-xl px-4 py-20 sm:px-6">
@@ -78,7 +81,7 @@ export default async function ConfirmationPage({ searchParams }: Props) {
           </div>
           <div className="flex justify-between">
             <dt className="text-white/50">Total</dt>
-            <dd className="font-semibold text-white">{formatMXN(booking.totalPriceMXN)}</dd>
+            <dd className="font-semibold text-white">{totalDisplay}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-white/50">Booking reference</dt>

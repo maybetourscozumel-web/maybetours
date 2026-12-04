@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Heart } from "lucide-react";
 import { useFavorites } from "@/lib/hooks/useFavorites";
+import { useCurrency } from "@/lib/hooks/useCurrency";
+import type { Currency } from "@/lib/currency";
 
 const NAV_LINKS = [
   { href: "/tours", label: "Tours" },
@@ -13,6 +15,32 @@ const NAV_LINKS = [
 ];
 
 const WHATSAPP_NUMBER = "529871052528";
+
+function CurrencySwitcher({ className = "" }: { className?: string }) {
+  const { currency, setCurrency } = useCurrency();
+  const options: Currency[] = ["USD", "MXN"];
+  return (
+    <div
+      className={`border-border-strong flex items-center rounded-full border bg-white/5 p-0.5 text-xs font-bold ${className}`}
+      role="group"
+      aria-label="Display currency"
+    >
+      {options.map((opt) => (
+        <button
+          key={opt}
+          type="button"
+          onClick={() => setCurrency(opt)}
+          aria-pressed={currency === opt}
+          className={`rounded-full px-2.5 py-1 transition ${
+            currency === opt ? "bg-brand-yellow text-brand-navy" : "text-white/60 hover:text-white"
+          }`}
+        >
+          {opt}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -52,6 +80,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
+          <CurrencySwitcher />
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
@@ -102,6 +131,7 @@ export default function Header() {
       {open && (
         <div className="border-border-soft bg-background border-t px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-4">
+            <CurrencySwitcher className="self-start" />
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}

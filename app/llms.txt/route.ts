@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { parseTour, CATEGORY_LABELS } from "@/lib/tour-helpers";
-import { formatDuration, formatMXN } from "@/lib/utils";
+import { formatDuration } from "@/lib/utils";
 import { BUSINESS, siteUrl } from "@/lib/business";
+import { formatPrice, tourUnitPrice } from "@/lib/currency";
 
 // llms.txt: a plain-language summary of the business and its tours, aimed at
 // AI assistants (ChatGPT, Perplexity, Gemini, Claude, etc.) that answer
@@ -26,7 +27,7 @@ export async function GET() {
 
   lines.push("## Tours");
   for (const t of parsedTours) {
-    const price = `${formatMXN(t.priceMXN)} ${t.priceType === "PER_PERSON" ? "per person" : "per boat"}`;
+    const price = `${formatPrice(tourUnitPrice(t.priceMXN, "USD"), "USD")} ${t.priceType === "PER_PERSON" ? "per person" : "per boat"}`;
     lines.push(
       `- [${t.name}](${url}/tours/${t.slug}): ${t.shortDescription} ${CATEGORY_LABELS[t.category] ?? t.category}, ${formatDuration(t.durationMinutes)}, up to ${t.maxGroupSize} people, ${price}.`
     );

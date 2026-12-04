@@ -11,6 +11,7 @@ export const createBookingSchema = z.object({
   departureTime: z.string().max(40).optional(),
   arrivalMethod: z.enum(["FERRY", "CRUISE", "HOTEL", "OTHER"]).optional(),
   arrivalDetails: z.string().max(200).optional(),
+  currency: z.enum(["USD", "MXN"]).default("MXN"),
 });
 
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;

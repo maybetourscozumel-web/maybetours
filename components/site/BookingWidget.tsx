@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { Minus, Plus, CalendarDays, ShieldCheck, Lock, Star, BadgeCheck } from "lucide-react";
-import { formatMXN } from "@/lib/utils";
 import { BUSINESS } from "@/lib/business";
+import { useCurrency } from "@/lib/hooks/useCurrency";
+import { formatPrice, tourUnitPrice, tourTotalPrice } from "@/lib/currency";
 import DatePickerCalendar from "./DatePickerCalendar";
 
 type Props = {
@@ -53,8 +54,9 @@ export default function BookingWidget({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { currency } = useCurrency();
 
-  const totalPrice = priceType === "PER_PERSON" ? priceMXN * partySize : priceMXN;
+  const totalPrice = tourTotalPrice({ priceMXN, priceType }, partySize, currency);
   const notEnoughSpots = date !== "" && remaining !== null && remaining < partySize;
 
   function handleSelectDate(value: string, dayRemaining: number) {
@@ -103,6 +105,7 @@ export default function BookingWidget({
           departureTime: departureTime || undefined,
           arrivalMethod: arrivalMethod || undefined,
           arrivalDetails: arrivalDetails || undefined,
+          currency,
         }),
       });
       const data = await res.json();
@@ -130,7 +133,9 @@ export default function BookingWidget({
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-brand-yellow text-2xl font-extrabold">{formatMXN(priceMXN)}</p>
+          <p className="text-brand-yellow text-2xl font-extrabold">
+            {formatPrice(tourUnitPrice(priceMXN, currency), currency)}
+          </p>
           <span className="flex items-center gap-1 text-xs font-semibold text-white/60">
             <Star className="h-3.5 w-3.5 fill-brand-yellow text-brand-yellow" />
             {BUSINESS.rating.value} · {BUSINESS.rating.count}+ reviews
@@ -311,7 +316,7 @@ export default function BookingWidget({
 
       <div className="flex items-center justify-between border-t border-white/10 pt-4">
         <span className="text-sm font-semibold text-white/60">Total</span>
-        <span className="text-xl font-extrabold text-white">{formatMXN(totalPrice)}</span>
+        <span className="text-xl font-extrabold text-white">{formatPrice(totalPrice, currency)}</span>
       </div>
 
       {error && <p className="text-brand-red-light text-sm font-semibold">{error}</p>}

@@ -16,6 +16,7 @@ import { prisma } from "@/lib/prisma";
 import { parseTour } from "@/lib/tour-helpers";
 import { cn } from "@/lib/utils";
 import { BUSINESS, siteUrl } from "@/lib/business";
+import { mxnToUsd } from "@/lib/currency";
 import TourCard from "@/components/site/TourCard";
 import TourQuiz from "@/components/site/TourQuiz";
 import MarineLifeGuide from "@/components/site/MarineLifeGuide";
@@ -150,8 +151,8 @@ export default async function HomePage() {
       "@type": "Offer",
       url: `${url}/tours/${t.slug}`,
       name: t.name,
-      priceCurrency: "MXN",
-      price: t.priceMXN,
+      priceCurrency: "USD",
+      price: mxnToUsd(t.priceMXN),
     })),
     ...(BUSINESS.sameAs.length > 0 ? { sameAs: BUSINESS.sameAs } : {}),
   };

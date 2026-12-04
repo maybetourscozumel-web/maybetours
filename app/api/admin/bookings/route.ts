@@ -4,6 +4,7 @@ import { manualBookingSchema } from "@/lib/validation";
 import { getTourAvailability, computeTotalPrice, toDateOnly } from "@/lib/availability";
 import { sendBookingConfirmationEmail, sendAdminBookingAlert } from "@/lib/email";
 import { formatDate } from "@/lib/utils";
+import { formatTourTotal } from "@/lib/currency";
 import type { Prisma } from "@prisma/client";
 
 export async function GET(request: NextRequest) {
@@ -33,7 +34,18 @@ export async function GET(request: NextRequest) {
 
   const bookings = await prisma.booking.findMany({
     where,
-    include: { tour: { select: { name: true, slug: true, departureTimes: true, meetingPoint: true } } },
+    include: {
+      tour: {
+        select: {
+          name: true,
+          slug: true,
+          departureTimes: true,
+          meetingPoint: true,
+          priceMXN: true,
+          priceType: true,
+        },
+      },
+    },
     orderBy: { date: "asc" },
   });
 
@@ -94,6 +106,7 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       totalPriceMXN,
+      currency: "MXN",
       status: "CONFIRMED",
       paymentStatus,
       source: "MANUAL",
@@ -105,6 +118,8 @@ export async function POST(request: NextRequest) {
     },
   });
 
+  const totalDisplay = formatTourTotal(tour, partySize, "MXN");
+
   await Promise.all([
     sendBookingConfirmationEmail({
       to: email,
@@ -112,7 +127,7 @@ export async function POST(request: NextRequest) {
       tourName: tour.name,
       date: formatDate(bookingDate),
       partySize,
-      totalPriceMXN,
+      totalDisplay,
       bookingId: booking.id,
       departureTime,
     }),
@@ -123,7 +138,7 @@ export async function POST(request: NextRequest) {
       customerName: name,
       email,
       phone,
-      totalPriceMXN,
+      totalDisplay,
       source: "MANUAL",
       departureTime,
       arrivalMethod,

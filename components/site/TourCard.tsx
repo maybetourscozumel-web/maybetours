@@ -4,9 +4,11 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Clock, Users } from "lucide-react";
-import { formatMXN, formatDuration, cn } from "@/lib/utils";
+import { formatDuration, cn } from "@/lib/utils";
 import { CATEGORY_LABELS, type TourWithParsedFields } from "@/lib/tour-helpers";
 import { useFavorites } from "@/lib/hooks/useFavorites";
+import { useCurrency } from "@/lib/hooks/useCurrency";
+import { formatPrice, tourUnitPrice } from "@/lib/currency";
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   SNORKELING: "from-brand-ocean to-brand-navy",
@@ -20,6 +22,7 @@ const TILT_MAX_DEG = 7;
 export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
   const { isSaved, toggle, hydrated } = useFavorites();
   const saved = hydrated && isSaved(tour.slug);
+  const { currency } = useCurrency();
   const cardRef = useRef<HTMLAnchorElement>(null);
 
   function handleMouseMove(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -104,7 +107,7 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
           </div>
           <div className="text-right">
             <p className="text-brand-yellow text-lg font-extrabold">
-              {formatMXN(tour.priceMXN)}
+              {formatPrice(tourUnitPrice(tour.priceMXN, currency), currency)}
             </p>
             <p className="text-xs text-white/50">
               {tour.priceType === "PER_PERSON" ? "per person" : "per boat"}

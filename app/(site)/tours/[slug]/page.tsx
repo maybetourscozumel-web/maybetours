@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { parseTour, CATEGORY_LABELS, buildTourFAQs } from "@/lib/tour-helpers";
 import { siteUrl } from "@/lib/business";
+import { mxnToUsd } from "@/lib/currency";
 import { getTourPhotos } from "@/lib/tour-gallery";
 import { formatDuration } from "@/lib/utils";
 import { stripeEnabled } from "@/lib/stripe";
@@ -79,8 +80,8 @@ export default async function TourDetailPage({ params }: Props) {
     offers: {
       "@type": "Offer",
       url: `${url}/tours/${parsed.slug}`,
-      priceCurrency: "MXN",
-      price: parsed.priceMXN,
+      priceCurrency: "USD",
+      price: mxnToUsd(parsed.priceMXN),
       availability: "https://schema.org/InStock",
     },
   };

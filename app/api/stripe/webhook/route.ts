@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 import { sendBookingConfirmationEmail, sendAdminBookingAlert } from "@/lib/email";
 import { formatDate } from "@/lib/utils";
+import { formatTourTotal, isCurrency } from "@/lib/currency";
 
 export async function POST(request: NextRequest) {
   const stripe = getStripe();
@@ -37,6 +38,9 @@ export async function POST(request: NextRequest) {
       include: { tour: true },
     });
 
+    const currency = isCurrency(booking.currency) ? booking.currency : "MXN";
+    const totalDisplay = formatTourTotal(booking.tour, booking.partySize, currency);
+
     await Promise.all([
       sendBookingConfirmationEmail({
         to: booking.email,
@@ -44,7 +48,7 @@ export async function POST(request: NextRequest) {
         tourName: booking.tour.name,
         date: formatDate(booking.date),
         partySize: booking.partySize,
-        totalPriceMXN: booking.totalPriceMXN,
+        totalDisplay,
         bookingId: booking.id,
         departureTime: booking.departureTime ?? undefined,
       }),
@@ -55,7 +59,7 @@ export async function POST(request: NextRequest) {
         customerName: booking.customerName,
         email: booking.email,
         phone: booking.phone,
-        totalPriceMXN: booking.totalPriceMXN,
+        totalDisplay,
         source: "ONLINE",
         departureTime: booking.departureTime ?? undefined,
         arrivalMethod: booking.arrivalMethod ?? undefined,

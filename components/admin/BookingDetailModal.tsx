@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { X, Mail, MessageCircle, Loader2, Check } from "lucide-react";
 import { formatDate, formatMXN, cn } from "@/lib/utils";
+import { formatPrice, isCurrency, tourTotalPrice } from "@/lib/currency";
 
 const MARINA_MAPS_LINK = "https://maps.app.goo.gl/VbeEBJxoXXLdxRJr8";
 
@@ -14,6 +15,7 @@ export type BookingDetail = {
   email: string;
   phone: string;
   totalPriceMXN: number;
+  currency: string;
   status: string;
   paymentStatus: string;
   source: string;
@@ -21,7 +23,14 @@ export type BookingDetail = {
   departureTime: string | null;
   arrivalMethod: string | null;
   arrivalDetails: string | null;
-  tour: { name: string; slug: string; departureTimes: string; meetingPoint: string };
+  tour: {
+    name: string;
+    slug: string;
+    departureTimes: string;
+    meetingPoint: string;
+    priceMXN: number;
+    priceType: string;
+  };
 };
 
 const STATUS_OPTIONS = ["PENDING_PAYMENT", "CONFIRMED", "COMPLETED", "NO_SHOW", "CANCELLED"];
@@ -118,7 +127,14 @@ export default function BookingDetailModal({
           <Field label="Party size">
             {booking.partySize} {booking.partySize === 1 ? "person" : "people"}
           </Field>
-          <Field label="Total">{formatMXN(booking.totalPriceMXN)}</Field>
+          <Field label="Total">
+            {formatMXN(booking.totalPriceMXN)}
+            {isCurrency(booking.currency) && booking.currency === "USD" && (
+              <span className="ml-1.5 text-xs font-normal text-white/40">
+                (charged {formatPrice(tourTotalPrice(booking.tour, booking.partySize, "USD"), "USD")})
+              </span>
+            )}
+          </Field>
           <Field label="Email">
             <a href={`mailto:${booking.email}`} className="hover:text-white">
               {booking.email}

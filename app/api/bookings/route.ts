@@ -12,6 +12,7 @@ import { createBookingSchema } from "@/lib/validation";
 import { parseDepartureTimes } from "@/lib/tour-helpers";
 import { sendBookingConfirmationEmail, sendAdminBookingAlert } from "@/lib/email";
 import { formatDate } from "@/lib/utils";
+import { formatTourTotal, tourTotalPrice } from "@/lib/currency";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -24,8 +25,19 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-  const { tourId, date, partySize, name, email, phone, notes, departureTime, arrivalMethod, arrivalDetails } =
-    parsed.data;
+  const {
+    tourId,
+    date,
+    partySize,
+    name,
+    email,
+    phone,
+    notes,
+    departureTime,
+    arrivalMethod,
+    arrivalDetails,
+    currency,
+  } = parsed.data;
 
   const tour = await prisma.tour.findUnique({ where: { id: tourId } });
   if (!tour || !tour.active) {
@@ -76,6 +88,7 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       totalPriceMXN,
+      currency,
       status: "PENDING_PAYMENT",
       paymentStatus: "UNPAID",
       source: "ONLINE",
@@ -91,20 +104,22 @@ export async function POST(request: NextRequest) {
   const stripe = getStripe();
 
   if (stripe) {
+    // Charge exactly what the customer saw: unit price in their chosen currency × quantity,
+    // never a conversion of the MXN total (avoids per-unit-rounding drift).
+    const unitAmount =
+      currency === "USD" ? tourTotalPrice(tour, 1, "USD") : tour.priceType === "PER_PERSON" ? tour.priceMXN : totalPriceMXN;
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: email,
       line_items: [
         {
           price_data: {
-            currency: "mxn",
+            currency: currency.toLowerCase(),
             product_data: {
               name: tour.name,
               description: `${formatDate(bookingDate)} · Party of ${partySize}`,
             },
-            unit_amount: Math.round(
-              (tour.priceType === "PER_PERSON" ? tour.priceMXN : totalPriceMXN) * 100
-            ),
+            unit_amount: Math.round(unitAmount * 100),
           },
           quantity: tour.priceType === "PER_PERSON" ? partySize : 1,
         },
@@ -129,6 +144,8 @@ export async function POST(request: NextRequest) {
     data: { status: "CONFIRMED", paymentStatus: "UNPAID", expiresAt: null },
   });
 
+  const totalDisplay = formatTourTotal(tour, partySize, currency);
+
   await Promise.all([
     sendBookingConfirmationEmail({
       to: email,
@@ -136,7 +153,7 @@ export async function POST(request: NextRequest) {
       tourName: tour.name,
       date: formatDate(bookingDate),
       partySize,
-      totalPriceMXN,
+      totalDisplay,
       bookingId: booking.id,
       departureTime,
     }),
@@ -147,7 +164,7 @@ export async function POST(request: NextRequest) {
       customerName: name,
       email,
       phone,
-      totalPriceMXN,
+      totalDisplay,
       source: "ONLINE",
       departureTime,
       arrivalMethod,

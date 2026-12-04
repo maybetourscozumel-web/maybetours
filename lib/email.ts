@@ -32,11 +32,11 @@ export async function sendBookingConfirmationEmail(params: {
   tourName: string;
   date: string;
   partySize: number;
-  totalPriceMXN: number;
+  totalDisplay: string;
   bookingId: string;
   departureTime?: string;
 }) {
-  const { to, customerName, tourName, date, partySize, totalPriceMXN, bookingId, departureTime } = params;
+  const { to, customerName, tourName, date, partySize, totalDisplay, bookingId, departureTime } = params;
 
   const body = `
     <p style="margin:0 0 4px;color:#0e90a6;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Booking confirmed</p>
@@ -50,7 +50,7 @@ export async function sendBookingConfirmationEmail(params: {
       ${detailRow("Date", date)}
       ${departureTime ? detailRow("Departure time", departureTime) : ""}
       ${detailRow("Party size", String(partySize))}
-      ${detailRow("Total", `$${totalPriceMXN.toLocaleString()} MXN`)}
+      ${detailRow("Total", totalDisplay)}
       ${detailRow("Booking reference", bookingId, { last: true })}
     </table>
     <div style="text-align:center;margin-bottom:24px;">
@@ -87,7 +87,7 @@ export async function sendAdminBookingAlert(params: {
   customerName: string;
   email: string;
   phone: string;
-  totalPriceMXN: number;
+  totalDisplay: string;
   source: "ONLINE" | "MANUAL";
   departureTime?: string;
   arrivalMethod?: string;
@@ -100,7 +100,7 @@ export async function sendAdminBookingAlert(params: {
     customerName,
     email,
     phone,
-    totalPriceMXN,
+    totalDisplay,
     source,
     departureTime,
     arrivalMethod,
@@ -121,7 +121,7 @@ export async function sendAdminBookingAlert(params: {
       ${detailRow("Phone", phone)}
       ${arrivalMethod ? detailRow("Arriving by", ARRIVAL_LABELS[arrivalMethod] ?? arrivalMethod) : ""}
       ${arrivalDetails ? detailRow("Arrival details", arrivalDetails) : ""}
-      ${detailRow("Total", `$${totalPriceMXN.toLocaleString()} MXN`, { last: true })}
+      ${detailRow("Total", totalDisplay, { last: true })}
     </table>
     <div style="text-align:center;">
       ${emailButton(`${SITE_URL}/admin/bookings`, "Open Booking Manager")}

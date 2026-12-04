@@ -59,6 +59,7 @@ export default function BookingsTable() {
       "Phone",
       "Party Size",
       "Total MXN",
+      "Currency Charged",
       "Arriving By",
       "Arrival Details",
       "Source",
@@ -78,6 +79,7 @@ export default function BookingsTable() {
         b.phone,
         b.partySize,
         b.totalPriceMXN,
+        b.currency,
         b.arrivalMethod ?? "",
         b.arrivalDetails ?? "",
         b.source,
@@ -138,6 +140,7 @@ export default function BookingsTable() {
               <th className="px-4 py-3">Customer</th>
               <th className="px-4 py-3">Party</th>
               <th className="px-4 py-3">Total</th>
+              <th className="px-4 py-3">Currency</th>
               <th className="px-4 py-3">Source</th>
               <th className="px-4 py-3">Status</th>
             </tr>
@@ -145,13 +148,13 @@ export default function BookingsTable() {
           <tbody className="divide-y divide-white/5">
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-white/40">
+                <td colSpan={8} className="px-4 py-8 text-center text-white/40">
                   Loading…
                 </td>
               </tr>
             ) : bookings.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-white/40">
+                <td colSpan={8} className="px-4 py-8 text-center text-white/40">
                   No bookings found.
                 </td>
               </tr>
@@ -171,6 +174,16 @@ export default function BookingsTable() {
                   </td>
                   <td className="px-4 py-3 text-white">{b.partySize}</td>
                   <td className="px-4 py-3 text-white">{formatMXN(b.totalPriceMXN)}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-xs font-bold",
+                        b.currency === "USD" ? "bg-brand-ocean/15 text-brand-ocean" : "bg-white/10 text-white/60"
+                      )}
+                    >
+                      {b.currency}
+                    </span>
+                  </td>
                   <td className="px-4 py-3 text-xs text-white/50">{b.source}</td>
                   <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                     <select

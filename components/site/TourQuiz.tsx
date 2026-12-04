@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Waves, Users, Zap, Compass, Lock, RotateCcw, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { cn, formatMXN } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { TourWithParsedFields } from "@/lib/tour-helpers";
+import { useCurrency } from "@/lib/hooks/useCurrency";
+import { formatPrice, tourUnitPrice } from "@/lib/currency";
 
 type QuizTour = Pick<
   TourWithParsedFields,
@@ -36,6 +38,7 @@ export default function TourQuiz({ tours }: { tours: QuizTour[] }) {
   const [step, setStep] = useState<Step>("start");
   const [groupSize, setGroupSize] = useState<GroupSize>(null);
   const [resultSlug, setResultSlug] = useState<string | null>(null);
+  const { currency } = useCurrency();
 
   function finish(slug: string) {
     setResultSlug(slug);
@@ -201,7 +204,7 @@ export default function TourQuiz({ tours }: { tours: QuizTour[] }) {
                   {result.shortDescription}
                 </p>
                 <p className="mt-2 text-lg font-extrabold text-brand-yellow">
-                  {formatMXN(result.priceMXN)}{" "}
+                  {formatPrice(tourUnitPrice(result.priceMXN, currency), currency)}{" "}
                   <span className="text-xs font-normal text-white/60">
                     {result.priceType === "PER_PERSON" ? "per person" : "per boat"}
                   </span>
