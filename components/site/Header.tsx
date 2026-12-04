@@ -3,8 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Heart } from "lucide-react";
-import { useFavorites } from "@/lib/hooks/useFavorites";
+import { BUSINESS } from "@/lib/business";
 import { useCurrency } from "@/lib/hooks/useCurrency";
 import type { Currency } from "@/lib/currency";
 
@@ -13,8 +12,6 @@ const NAV_LINKS = [
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
-
-const WHATSAPP_NUMBER = "529871052528";
 
 function CurrencySwitcher({ className = "" }: { className?: string }) {
   const { currency, setCurrency } = useCurrency();
@@ -44,8 +41,6 @@ function CurrencySwitcher({ className = "" }: { className?: string }) {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { saved, hydrated } = useFavorites();
-  const savedCount = hydrated ? saved.length : 0;
 
   return (
     <header className="border-border-soft bg-background/95 sticky top-0 z-50 border-b backdrop-blur">
@@ -56,11 +51,11 @@ export default function Header() {
             alt="May-Be Tours Cozumel"
             width={56}
             height={56}
-            className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14"
+            className="h-10 w-10 shrink-0 rounded-full object-cover sm:h-14 sm:w-14"
             priority
           />
-          <span className="hidden flex-col leading-tight sm:flex">
-            <span className="text-lg font-extrabold tracking-tight text-white">
+          <span className="flex flex-col leading-tight">
+            <span className="text-base font-extrabold tracking-tight text-white sm:text-lg">
               MAY-BE TOURS
             </span>
             <span className="text-brand-yellow text-xs font-medium">Snorkeling · Cozumel</span>
@@ -82,25 +77,13 @@ export default function Header() {
         <div className="hidden items-center gap-4 md:flex">
           <CurrencySwitcher />
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={`https://wa.me/${BUSINESS.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-brand-yellow text-sm font-semibold hover:text-white"
           >
-            +52 987 105 2528
+            {BUSINESS.whatsappDisplay}
           </a>
-          <Link
-            href="/saved"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full text-white transition hover:bg-white/10"
-            aria-label="Saved tours"
-          >
-            <Heart className={savedCount > 0 ? "h-5 w-5 fill-brand-red text-brand-red" : "h-5 w-5"} />
-            {savedCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-red text-[10px] font-bold text-white">
-                {savedCount}
-              </span>
-            )}
-          </Link>
           <Link
             href="/tours"
             className="rounded-full bg-brand-red px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-red/90"
@@ -110,7 +93,7 @@ export default function Header() {
         </div>
 
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-md md:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md md:hidden"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
         >
@@ -143,21 +126,13 @@ export default function Header() {
               </Link>
             ))}
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={`https://wa.me/${BUSINESS.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-brand-yellow text-base font-semibold"
             >
-              WhatsApp +52 987 105 2528
+              WhatsApp {BUSINESS.whatsappDisplay}
             </a>
-            <Link
-              href="/saved"
-              className="flex items-center gap-2 text-base font-semibold text-white"
-              onClick={() => setOpen(false)}
-            >
-              <Heart className={savedCount > 0 ? "h-5 w-5 fill-brand-red text-brand-red" : "h-5 w-5"} />
-              Saved tours {savedCount > 0 && `(${savedCount})`}
-            </Link>
             <Link
               href="/tours"
               className="rounded-full bg-brand-red px-5 py-3 text-center text-base font-bold text-white"

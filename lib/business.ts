@@ -11,7 +11,8 @@ export const BUSINESS = {
   name: "May-Be Tours Cozumel",
   description:
     "Snorkeling, diving and watersports tours in Cozumel, Mexico — Palancar Reef, El Cielo, private catamaran charters, jet ski and more. A short taxi ride from the Cozumel cruise piers, and a quick ferry crossing from Playa del Carmen.",
-  telephone: "+529873043584",
+  // Single public number — used for both tel: and wa.me links everywhere.
+  telephone: "+529871052528",
   whatsappDisplay: "+52 987 105 2528",
   whatsappNumber: "529871052528",
   email: "info@maybetours.com",

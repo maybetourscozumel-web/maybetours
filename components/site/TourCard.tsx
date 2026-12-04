@@ -3,10 +3,9 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Clock, Users } from "lucide-react";
+import { Clock, Users } from "lucide-react";
 import { formatDuration, cn } from "@/lib/utils";
 import { CATEGORY_LABELS, type TourWithParsedFields } from "@/lib/tour-helpers";
-import { useFavorites } from "@/lib/hooks/useFavorites";
 import { useCurrency } from "@/lib/hooks/useCurrency";
 import { formatPrice, tourUnitPrice } from "@/lib/currency";
 
@@ -20,8 +19,6 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
 const TILT_MAX_DEG = 7;
 
 export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
-  const { isSaved, toggle, hydrated } = useFavorites();
-  const saved = hydrated && isSaved(tour.slug);
   const { currency } = useCurrency();
   const cardRef = useRef<HTMLAnchorElement>(null);
 
@@ -68,19 +65,6 @@ export default function TourCard({ tour }: { tour: TourWithParsedFields }) {
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-navy">
           {CATEGORY_LABELS[tour.category] ?? tour.category}
         </span>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggle(tour.slug);
-          }}
-          aria-label={saved ? "Remove from saved tours" : "Save this tour"}
-          aria-pressed={saved}
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-sm transition hover:scale-110 hover:bg-white"
-        >
-          <Heart className={cn("h-4 w-4", saved && "fill-brand-red text-brand-red")} />
-        </button>
         {tour.isPrivate && (
           <span className="absolute right-4 top-14 rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-navy">
             Private

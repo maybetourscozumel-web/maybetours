@@ -14,6 +14,7 @@ import {
   BadgeCheck,
   X,
   ChevronLeft,
+  MessageCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BUSINESS } from "@/lib/business";
@@ -275,6 +276,7 @@ export default function BookingWidget({
 
   const panel = (
     <div
+      id="booking-panel"
       ref={panelRef}
       tabIndex={-1}
       role="dialog"
@@ -658,23 +660,36 @@ export default function BookingWidget({
       {/* Mobile summary bar — opens the bottom sheet instead of repeating the full form inline. */}
       <div
         className={cn(
-          "border-border-soft bg-surface-deep/95 fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.3)] backdrop-blur lg:hidden",
+          "border-border-soft bg-surface-deep/95 fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t px-3 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.3)] backdrop-blur lg:hidden",
           sheetOpen && "hidden"
         )}
       >
-        <div>
-          <p className="text-lg font-extrabold text-white">{formatPrice(unitPrice, currency)}</p>
-          <p className="text-xs text-white/50">
+        <div className="min-w-0 shrink">
+          <p className="truncate text-base font-extrabold text-white">
+            {formatPrice(unitPrice, currency)}
+          </p>
+          <p className="truncate text-[11px] text-white/50">
             {priceType === "PER_PERSON" ? "per person" : "per boat"}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          className="rounded-full bg-brand-red px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-red/90"
-        >
-          Check availability
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <a
+            href={`https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(`Hi! I have a question about ${tourName}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ask us on WhatsApp"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition hover:scale-105"
+          >
+            <MessageCircle className="h-4 w-4" fill="currentColor" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            className="whitespace-nowrap rounded-full bg-brand-red px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-brand-red/90"
+          >
+            Check availability
+          </button>
+        </div>
       </div>
 
       {sheetOpen && (
