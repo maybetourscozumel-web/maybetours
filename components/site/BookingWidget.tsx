@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { BUSINESS } from "@/lib/business";
 import { useCurrency } from "@/lib/hooks/useCurrency";
 import { formatPrice, tourUnitPrice, tourTotalPrice } from "@/lib/currency";
+import { isSlotCruiseSafe } from "@/lib/cruise";
 import type { DayAvailability } from "@/lib/availability";
 import DatePickerCalendar from "./DatePickerCalendar";
 
@@ -28,6 +29,7 @@ type Props = {
   priceMXN: number;
   priceType: "PER_PERSON" | "FLAT_PER_BOAT";
   maxGroupSize: number;
+  durationMinutes: number;
   stripeEnabled: boolean;
   departureTimeSlots: string[];
 };
@@ -41,7 +43,7 @@ const ARRIVAL_OPTIONS: { value: string; label: string }[] = [
 
 const ARRIVAL_DETAILS_PLACEHOLDER: Record<string, string> = {
   FERRY: "Which terminal/ferry? (optional)",
-  CRUISE: "Ship name & dock time (optional)",
+  CRUISE: "Ship name (optional)",
   HOTEL: "Hotel name (optional)",
   OTHER: "Anything that helps us plan (optional)",
 };
@@ -56,6 +58,7 @@ export default function BookingWidget({
   priceMXN,
   priceType,
   maxGroupSize,
+  durationMinutes,
   stripeEnabled,
   departureTimeSlots,
 }: Props) {
@@ -69,6 +72,7 @@ export default function BookingWidget({
   const [departureTime, setDepartureTime] = useState("");
   const [arrivalMethod, setArrivalMethod] = useState("");
   const [arrivalDetails, setArrivalDetails] = useState("");
+  const [allAboardTime, setAllAboardTime] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -157,6 +161,20 @@ export default function BookingWidget({
   const totalPrice = tourTotalPrice({ priceMXN, priceType }, partySize, currency);
   const unitPrice = tourUnitPrice(priceMXN, currency);
   const notEnoughSpots = date !== "" && remaining !== null && remaining < partySize;
+  const cruiseActive = arrivalMethod === "CRUISE" && allAboardTime !== "";
+  const slotIsSafe = (slot: string) =>
+    !cruiseActive || isSlotCruiseSafe(slot, durationMinutes, allAboardTime);
+  const noSafeSlot =
+    cruiseActive && departureTimeSlots.length > 0 && !departureTimeSlots.some(slotIsSafe);
+
+  // Drop the selected slot (and pick the first safe one) when it no longer clears the ship's all-aboard time.
+  useEffect(() => {
+    if (!cruiseActive) return;
+    if (departureTime && slotIsSafe(departureTime)) return;
+    const firstSafe = departureTimeSlots.find(slotIsSafe);
+    setDepartureTime(firstSafe ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cruiseActive, allAboardTime, durationMinutes, departureTimeSlots]);
 
   function handleSelectDate(value: string, dayRemaining: number) {
     setDate(value);
@@ -179,6 +197,7 @@ export default function BookingWidget({
     if (remaining !== null && remaining < partySize)
       return "Not enough spots left on this date for your party size.";
     if (departureTimeSlots.length > 0 && !departureTime) return "Please choose a departure time.";
+    if (arrivalMethod === "CRUISE" && !allAboardTime) return "Please enter your ship's all-aboard time.";
     return null;
   }
 
@@ -226,6 +245,7 @@ export default function BookingWidget({
           departureTime: departureTime || undefined,
           arrivalMethod: arrivalMethod || undefined,
           arrivalDetails: arrivalDetails || undefined,
+          allAboardTime: arrivalMethod === "CRUISE" ? allAboardTime || undefined : undefined,
           currency,
         }),
       });
@@ -432,6 +452,18 @@ export default function BookingWidget({
                 className="border-border-strong focus:border-brand-ocean mt-2 w-full rounded-lg border bg-white/5 px-3 py-2 text-base text-white outline-none placeholder:text-white/30"
               />
             )}
+            {arrivalMethod === "CRUISE" && (
+              <label className="mt-2 flex flex-col gap-1 text-sm font-semibold text-white">
+                All-aboard time
+                <input
+                  type="time"
+                  required
+                  value={allAboardTime}
+                  onChange={(e) => setAllAboardTime(e.target.value)}
+                  className="border-border-strong focus:border-brand-ocean rounded-lg border bg-white/5 px-3 py-2 text-base text-white outline-none"
+                />
+              </label>
+            )}
             <p className="mt-1 text-xs text-white/40">
               Helps us plan pickup logistics and timing — never shared beyond our crew.
             </p>
@@ -441,22 +473,43 @@ export default function BookingWidget({
             <div>
               <label className="mb-1 block text-sm font-semibold text-white">Departure time</label>
               <div className="flex flex-wrap gap-2">
-                {departureTimeSlots.map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setDepartureTime(slot)}
-                    aria-pressed={departureTime === slot}
-                    className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
-                      departureTime === slot
-                        ? "border-brand-ocean bg-brand-ocean/15 text-white"
-                        : "border-border-strong text-white/70 hover:bg-white/5"
-                    }`}
-                  >
-                    {slot}
-                  </button>
-                ))}
+                {departureTimeSlots.map((slot) => {
+                  const safe = slotIsSafe(slot);
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => safe && setDepartureTime(slot)}
+                      disabled={!safe}
+                      aria-pressed={departureTime === slot}
+                      title={!safe ? "Too close to your all-aboard time" : undefined}
+                      className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                        !safe
+                          ? "border-border-strong cursor-not-allowed text-white/30 line-through"
+                          : departureTime === slot
+                            ? "border-brand-ocean bg-brand-ocean/15 text-white"
+                            : "border-border-strong text-white/70 hover:bg-white/5"
+                      }`}
+                    >
+                      {slot}
+                    </button>
+                  );
+                })}
               </div>
+              {noSafeSlot && (
+                <p className="text-brand-red-light mt-2 text-sm">
+                  None of today&apos;s departures leave enough time before your ship leaves. Try a
+                  quick ride instead:{" "}
+                  <Link href="/tours/jet-ski" className="underline hover:text-white">
+                    Jet Ski
+                  </Link>{" "}
+                  or{" "}
+                  <Link href="/tours/banana-boat" className="underline hover:text-white">
+                    Banana Boat
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           )}
 

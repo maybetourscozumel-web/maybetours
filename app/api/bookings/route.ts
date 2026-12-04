@@ -13,6 +13,7 @@ import { parseDepartureTimes } from "@/lib/tour-helpers";
 import { sendBookingConfirmationEmail, sendAdminBookingAlert } from "@/lib/email";
 import { formatDate } from "@/lib/utils";
 import { formatTourTotal, tourTotalPrice } from "@/lib/currency";
+import { isSlotCruiseSafe } from "@/lib/cruise";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -36,6 +37,7 @@ export async function POST(request: NextRequest) {
     departureTime,
     arrivalMethod,
     arrivalDetails,
+    allAboardTime,
     currency,
   } = parsed.data;
 
@@ -54,6 +56,18 @@ export async function POST(request: NextRequest) {
   const availableTimes = parseDepartureTimes(tour.departureTimes);
   if (availableTimes.length > 0 && !(departureTime && availableTimes.includes(departureTime))) {
     return NextResponse.json({ error: "Please select a departure time." }, { status: 400 });
+  }
+
+  if (arrivalMethod === "CRUISE") {
+    if (!allAboardTime) {
+      return NextResponse.json({ error: "Please enter your ship's all-aboard time." }, { status: 400 });
+    }
+    if (departureTime && !isSlotCruiseSafe(departureTime, tour.durationMinutes, allAboardTime)) {
+      return NextResponse.json(
+        { error: "That departure time doesn't leave enough buffer before your all-aboard time." },
+        { status: 400 }
+      );
+    }
   }
 
   const bookingDate = toDateOnly(date);
@@ -96,6 +110,7 @@ export async function POST(request: NextRequest) {
       departureTime: departureTime || null,
       arrivalMethod: arrivalMethod || null,
       arrivalDetails: arrivalDetails || null,
+      allAboardTime: allAboardTime || null,
       expiresAt,
       customerId: customer.id,
     },
@@ -169,6 +184,7 @@ export async function POST(request: NextRequest) {
       departureTime,
       arrivalMethod,
       arrivalDetails,
+      allAboardTime,
     }),
   ]);
 

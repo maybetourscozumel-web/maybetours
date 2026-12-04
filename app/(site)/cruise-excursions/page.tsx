@@ -75,7 +75,8 @@ export default async function CruiseExcursionsPage() {
   const tours = await prisma.tour.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } });
   const parsedTours = tours.map(parseTour);
   const quickTours = parsedTours.filter((t) => t.durationMinutes <= 60);
-  const halfDayTours = parsedTours.filter((t) => t.durationMinutes > 60);
+  const midTours = parsedTours.filter((t) => t.durationMinutes > 60 && t.durationMinutes < 180);
+  const halfDayTours = parsedTours.filter((t) => t.durationMinutes >= 180);
 
   const url = siteUrl();
   const faqSchema = {
@@ -159,6 +160,22 @@ export default async function CruiseExcursionsPage() {
           </p>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {quickTours.map((t) => (
+              <TourCard key={t.id} tour={t} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {midTours.length > 0 && (
+        <div className="mt-16">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+            A couple hours to spare? 1–2 hour tours
+          </h2>
+          <p className="mt-2 text-white/60">
+            Enough time to actually get in the water without eating your whole port day.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {midTours.map((t) => (
               <TourCard key={t.id} tour={t} />
             ))}
           </div>

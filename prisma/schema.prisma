@@ -53,6 +53,7 @@ model Booking {
   departureTime   String? // which of the tour's slots the customer picked
   arrivalMethod   String? // FERRY | CRUISE | HOTEL | OTHER — how the customer is reaching Cozumel
   arrivalDetails  String? // free text: ship name, hotel name, ferry terminal, etc.
+  allAboardTime   String? // cruise passengers only — "HH:MM" 24h, used for the departure-slot buffer check
   partySize       Int
   customerName    String
   email           String

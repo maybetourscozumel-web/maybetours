@@ -23,6 +23,7 @@ export type BookingDetail = {
   departureTime: string | null;
   arrivalMethod: string | null;
   arrivalDetails: string | null;
+  allAboardTime: string | null;
   tour: {
     name: string;
     slug: string;
@@ -151,6 +152,7 @@ export default function BookingDetailModal({
             {booking.arrivalMethod ? ARRIVAL_LABELS[booking.arrivalMethod] ?? booking.arrivalMethod : "Not provided"}
           </Field>
           {booking.arrivalDetails && <Field label="Arrival details">{booking.arrivalDetails}</Field>}
+          {booking.allAboardTime && <Field label="All-aboard time">{booking.allAboardTime}</Field>}
         </div>
 
         <div className="mt-4">

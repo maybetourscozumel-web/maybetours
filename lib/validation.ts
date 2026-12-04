@@ -11,6 +11,7 @@ export const createBookingSchema = z.object({
   departureTime: z.string().max(40).optional(),
   arrivalMethod: z.enum(["FERRY", "CRUISE", "HOTEL", "OTHER"]).optional(),
   arrivalDetails: z.string().max(200).optional(),
+  allAboardTime: z.string().regex(/^\d{1,2}:\d{2}$/).optional(),
   currency: z.enum(["USD", "MXN"]).default("MXN"),
 });
 
@@ -32,6 +33,7 @@ export const updateBookingSchema = z.object({
   departureTime: z.string().max(40).nullable().optional(),
   arrivalMethod: z.enum(["FERRY", "CRUISE", "HOTEL", "OTHER"]).nullable().optional(),
   arrivalDetails: z.string().max(200).nullable().optional(),
+  allAboardTime: z.string().regex(/^\d{1,2}:\d{2}$/).nullable().optional(),
 });
 
 export const blackoutSchema = z.object({

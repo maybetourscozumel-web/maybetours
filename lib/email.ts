@@ -92,6 +92,7 @@ export async function sendAdminBookingAlert(params: {
   departureTime?: string;
   arrivalMethod?: string;
   arrivalDetails?: string;
+  allAboardTime?: string;
 }) {
   const {
     tourName,
@@ -105,6 +106,7 @@ export async function sendAdminBookingAlert(params: {
     departureTime,
     arrivalMethod,
     arrivalDetails,
+    allAboardTime,
   } = params;
 
   const body = `
@@ -121,6 +123,7 @@ export async function sendAdminBookingAlert(params: {
       ${detailRow("Phone", phone)}
       ${arrivalMethod ? detailRow("Arriving by", ARRIVAL_LABELS[arrivalMethod] ?? arrivalMethod) : ""}
       ${arrivalDetails ? detailRow("Arrival details", arrivalDetails) : ""}
+      ${allAboardTime ? detailRow("All-aboard time", allAboardTime) : ""}
       ${detailRow("Total", totalDisplay, { last: true })}
     </table>
     <div style="text-align:center;">

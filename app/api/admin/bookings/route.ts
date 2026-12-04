@@ -73,6 +73,7 @@ export async function POST(request: NextRequest) {
     departureTime,
     arrivalMethod,
     arrivalDetails,
+    allAboardTime,
   } = parsed.data;
 
   const tour = await prisma.tour.findUnique({ where: { id: tourId } });
@@ -114,6 +115,7 @@ export async function POST(request: NextRequest) {
       departureTime: departureTime || null,
       arrivalMethod: arrivalMethod || null,
       arrivalDetails: arrivalDetails || null,
+      allAboardTime: allAboardTime || null,
       customerId: customer.id,
     },
   });
@@ -143,6 +145,7 @@ export async function POST(request: NextRequest) {
       departureTime,
       arrivalMethod,
       arrivalDetails,
+      allAboardTime,
     }),
   ]);
 

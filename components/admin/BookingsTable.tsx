@@ -62,6 +62,7 @@ export default function BookingsTable() {
       "Currency Charged",
       "Arriving By",
       "Arrival Details",
+      "All-Aboard Time",
       "Source",
       "Status",
     ];
@@ -82,6 +83,7 @@ export default function BookingsTable() {
         b.currency,
         b.arrivalMethod ?? "",
         b.arrivalDetails ?? "",
+        b.allAboardTime ?? "",
         b.source,
         b.status,
       ]

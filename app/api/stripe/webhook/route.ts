@@ -64,6 +64,7 @@ export async function POST(request: NextRequest) {
         departureTime: booking.departureTime ?? undefined,
         arrivalMethod: booking.arrivalMethod ?? undefined,
         arrivalDetails: booking.arrivalDetails ?? undefined,
+        allAboardTime: booking.allAboardTime ?? undefined,
       }),
     ]);
   }
