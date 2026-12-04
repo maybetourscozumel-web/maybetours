@@ -9,7 +9,6 @@ import { getTourPhotos } from "@/lib/tour-gallery";
 import { formatDuration } from "@/lib/utils";
 import { stripeEnabled } from "@/lib/stripe";
 import BookingWidget from "@/components/site/BookingWidget";
-import MobileBookBar from "@/components/site/MobileBookBar";
 import FAQAccordion from "@/components/site/FAQAccordion";
 import TourGallery from "@/components/site/TourGallery";
 import LocationMap from "@/components/site/LocationMap";
@@ -217,6 +216,7 @@ export default async function TourDetailPage({ params }: Props) {
         <div>
           <BookingWidget
             tourId={parsed.id}
+            tourName={parsed.name}
             priceMXN={parsed.priceMXN}
             priceType={parsed.priceType as "PER_PERSON" | "FLAT_PER_BOAT"}
             maxGroupSize={parsed.maxGroupSize}
@@ -238,8 +238,6 @@ export default async function TourDetailPage({ params }: Props) {
           </div>
         </div>
       )}
-
-      <MobileBookBar priceMXN={parsed.priceMXN} priceType={parsed.priceType as "PER_PERSON" | "FLAT_PER_BOAT"} />
     </div>
   );
 }
